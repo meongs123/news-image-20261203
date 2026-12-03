@@ -1,0 +1,48 @@
+# THE WORLD IN ONE PAGE — 3 December 2026
+
+**Thursday, 3 December 2026 · 35 stories · 6 regions · 13 picture stories · 15 fields**
+
+One image that sums up 3 December 2026's world news: Kim meets Xi in Beijing,
+Russian strikes kill at least 25 across Ukraine, and November heat smashes the
+record at +2.05°C above pre-industrial.
+
+## The picture
+
+- **3 leads** (Kim–Xi summit, Ukraine strikes, November heat record)
+- **10 picture cards** (Nobel chair ousted, India delimitation, Papua unrest,
+  Nepal floods, Epstein files bill, California storm, $1.5T US military budget,
+  Gulf defence pact, Kenya oil, El Niño)
+- **22 one-line briefs** — the rest of the day
+- **Region split:** Europe 7 · Asia-Pacific 10 · Americas 6 · Middle East 4 ·
+  Africa 4 · Global 4 (= 35, checked by a region-parity gate in the renderer)
+- **Key numbers strip:** ≥25 killed in Ukraine · +2.05°C November heat ·
+  5,366 Nepal flood dead · $1.5T US military budget ask · 20,000 bpd Kenya oil
+- **DATE CHECK footer:** items deliberately left out (Buffett died 1 Dec, not
+  3 Dec; MLB lockout began 2 Dec; Gukesh chess score disputed; two stories
+  dropped as unverified/weakly sourced) plus items not yet happened (RBI
+  decision 4 Dec, Gambia election 5 Dec, Nobel ceremony 10 Dec).
+- **13 flat SVG scenes**, one per picture story — no photos, no likeness of
+  real people, no external assets.
+
+## How the picture was built
+
+Vector broadsheet, drawn from data. `tools/render.mjs` is a single-file
+monolith (data + template + art + render): it checks the data
+(region-parity throw, split 3/10/22, every story sourced), builds
+`out/page.html`, and screenshots it headless at 1024×1024, scale factor 1.
+`entry.png` is pre-rendered and committed; `main.ts` only validates it
+(PNG signature, 1 MiB cap, IHDR dimensions ≤ 1024, IEND trailer) and copies
+it to the output directory. No network at render time; the edition date is
+fixed, so two runs produce byte-identical output (verified by sha256).
+
+## Build
+
+```sh
+node tools/render.mjs   # renders entry.png (needs a headless Chromium/Edge)
+```
+
+## Sources
+
+Sourcing line per story on the page; full outlet + URL list in `SOURCES.md`.
+Borderline stories (event 1–2 Dec, covered 3 Dec) are marked UPDATE on the
+page and never claimed as 3 Dec events.
