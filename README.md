@@ -43,7 +43,12 @@ measured with resvg itself), rasterises it with `@resvg/resvg-js` at
 Liberation Serif, body is the bundled DejaVu Sans, italic source lines
 are Liberation Sans Italic — see `tools/fonts/FONTS-LICENSE.md` (the
 trial render fell back to sans because Georgia is absent on Linux; the
-bundled fonts fix that). `entry.png` is pre-rendered and committed;
+bundled fonts fix that). Sharpness is equivalent to the Chromium
+original, not better: Sobel gradient means measured on the trial build
+were masthead +3%, briefs −0,9%, footer +2,2% versus Chromium, and at
+300 px (the judging view) Chromium scored 65,70 vs resvg 64,51 — i.e.
+Chromium slightly sharper. The trial's earlier "resvg is sharper" claim
+is retracted; the two renders are a tie at judging size. `entry.png` is pre-rendered and committed;
 `main.ts` only validates it (PNG signature, 1 MiB cap, IHDR dimensions
 ≤ 1024, IEND trailer) and copies it to the output directory. No network
 at render time; the edition date is fixed, so two runs produce

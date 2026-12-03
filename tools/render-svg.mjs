@@ -39,8 +39,7 @@ const TOOLS = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(TOOLS, "..");
 const FONT_FILES = [
   "LiberationSerif-Regular.ttf", "LiberationSerif-Bold.ttf",
-  "LiberationSerif-Italic.ttf", "LiberationSerif-BoldItalic.ttf",
-  "LiberationSans-Italic.ttf", "LiberationSans-BoldItalic.ttf",
+  "LiberationSans-Italic.ttf",
   "DejaVuSans.ttf", "DejaVuSans-Bold.ttf",
 ].map((f) => join(TOOLS, "fonts", f));
 
@@ -219,21 +218,20 @@ function cardBlock(s, colX, rowTop) {
   out += kickRow(s, x, rightX, kickY, 9);
   const headSt = S(SANS, 11.5, "bold");
   const heads = wrapText(s.head, headSt, w);
-  let y = kickY + 11;
+  let y = kickY + 15;
   for (const ln of heads) { out += text(x, y, headSt, "", esc(ln)); y += 13.8; }
   const bodySt = S(SANS, 10);
   const bodies = wrapText(s.body, bodySt, w);
-  y = (kickY + 11 + (heads.length - 1) * 13.8) + 10;
+  y = (kickY + 15 + (heads.length - 1) * 13.8) + 12;
   for (const ln of bodies) { out += text(x, y, bodySt, "", esc(ln)); y += 12.5; }
-  const srcY = y - 12.5 + 9;
+  const srcY = y - 12.5 + 11;
   out += text(x, srcY, S(ITAL, 9, "normal", "italic"), ` fill="#444"`, `Source: ${esc(s.src)}`);
   if (srcY + 3 > rowTop + rowH) warn(`card ${s.n} source overflows box bottom: baseline ${srcY}`);
   return out;
 }
 
 // ---------------------------------------------------------------- briefs
-function briefRow(s, x, baselineY) {
-  const maxW = 487;
+function briefRow(s, x, baselineY, maxW) {
   const numSt = S(SANS, 10.5, "bold");
   const tierSt = S(SANS, 9, "bold");
   const headSt = S(SANS, 10.5);
@@ -244,16 +242,19 @@ function briefRow(s, x, baselineY) {
     { text: s.head, style: headSt, color: INK },
     { text: `— ${s.src}`, style: srcSt, color: "#555" },
   ];
-  // Chromium does NOT render an ellipsis here: overflowing briefs are hard-
-  // clipped at the column edge (overflow:hidden; the "…" never appears —
-  // verified on briefs 14/20: "One Tur[n]" and "Hindu Busin[ess]" cut
-  // mid-glyph). So emit the full text and clip with a column clipPath,
-  // exactly like the original. Overflow is logged for QC awareness only.
+  // Chromium does NOT clip any of the 22 briefs and renders no ellipsis:
+  // its grid `1fr 1fr` + `white-space:nowrap` lets column A grow to an
+  // effective 531 px (x 16–547) and column B start at x=565 and run to the
+  // page edge (brief 20 ends x=544, brief 32 ends x=1023 — measured off
+  // the d6e49ec PNG). The old 487 px clip was based on a wrong premise and
+  // cut brief 14 ("One Tur[n]") and brief 20 ("Hindu Busin[essLine]").
+  // So emit the full text and clip with a column clipPath that mirrors
+  // Chromium's measured geometry. Overflow is logged for QC awareness only.
   const totalW =
     measureStr(segs[0].text, numSt) + 3 + measureStr(segs[1].text, tierSt) +
     spaceWidth(headSt) + measureStr(segs[2].text, headSt) +
     spaceWidth(headSt) + measureStr(segs[3].text, srcSt) + 8;
-  if (totalW > maxW) console.error(`INFO: brief ${s.n} overflows ${maxW}px (${totalW.toFixed(1)}px) — clipped at column edge like Chromium`);
+  if (totalW > maxW) console.error(`INFO: brief ${s.n} overflows ${maxW}px (${totalW.toFixed(1)}px) — clipped at column edge`);
   let cx = x;
   let out = text(cx, baselineY, numSt, ` fill="${segs[0].color}"`, esc(segs[0].text));
   cx += measureStr(segs[0].text, numSt) + 3;
@@ -271,10 +272,11 @@ function briefs() {
   let out = `<text x="${MX}" y="709" font-family="${SANS}" font-size="11.5" font-weight="bold" letter-spacing="1">THE REST OF THE DAY — 22 BRIEFS</text>` +
     `<line x1="${MX}" y1="715" x2="${RIGHT}" y2="715" stroke="${INK}" stroke-width="1.5"/>`;
   cols.forEach((col, ci) => {
-    const x = ci === 0 ? MX : 521;
+    const x = ci === 0 ? MX : 565;
+    const maxW = ci === 0 ? 531 : 459; // measured Chromium geometry (see briefRow)
     const clip = ci === 0 ? "briefColA" : "briefColB";
     out += `<g clip-path="url(#${clip})">`;
-    col.forEach((s, k) => { out += briefRow(s, x, 728 + k * 14.175); });
+    col.forEach((s, k) => { out += briefRow(s, x, 728 + k * 14.175, maxW); });
     out += `</g>`;
   });
   return out;
@@ -335,7 +337,7 @@ function buildSVG() {
   leads.forEach((s, i) => { inner += leadBlock(s, leadX[i]); });
   cards.forEach((s, i) => { inner += cardBlock(s, cardX[i % 5], i < 5 ? 362 : 532); });
   inner += briefs() + regionBar() + footer();
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024"><defs><clipPath id="briefColA"><rect x="16" y="0" width="487" height="1024"/></clipPath><clipPath id="briefColB"><rect x="521" y="0" width="487" height="1024"/></clipPath></defs><rect width="1024" height="1024" fill="${PAPER}"/>${inner}</svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024"><defs><clipPath id="briefColA"><rect x="16" y="0" width="531" height="1024"/></clipPath><clipPath id="briefColB"><rect x="565" y="0" width="459" height="1024"/></clipPath></defs><rect width="1024" height="1024" fill="${PAPER}"/>${inner}</svg>`;
 }
 
 // ---------------------------------------------------------------- raster
