@@ -13,6 +13,15 @@ const OUT = join(ROOT, "out");
 const PAGE = join(OUT, "page.html");
 const PNG = join(ROOT, "entry.png");
 
+// Tier (proof tag) per story — honest, from source strength in research.md:
+// OFFICIAL = official/primary statement; CONFIRMED = Reuters/AP/major wire;
+// REPORTED = single-outlet report (default); CLAIM = unverified claim.
+// Only n3 (AP + Copernicus) and n13 (Reuters + WMO) earn CONFIRMED; nothing
+// is inflated to OFFICIAL/CONFIRMED. Default REPORTED when in doubt.
+const TIER = { 3: "C", 13: "C" };
+const TIER_WORD = { O: "OFFICIAL", C: "CONFIRMED", R: "REPORTED", L: "CLAIM" };
+const tierOf = (s) => TIER[s.n] || "R";
+
 // ---------------------------------------------------------------- data
 // kind: lead (3) | card (10) | brief (22). num 1..35 continuous.
 // region: Europe | Asia-Pacific | Americas | Middle East | Africa | Global
@@ -21,7 +30,7 @@ const STORIES = [
   // ---- LEADS (3) ----
   { n: 1, kind: "lead", region: "Asia-Pacific", place: "BEIJING", field: "DIPLOMACY",
     head: "Kim meets Xi in Beijing, pledge closer ties",
-    body: "Kim Jong Un makes his first state visit to China, meeting Xi Jinping in Beijing as the two leaders vow to deepen ties.",
+    body: "Kim Jong Un makes his first state visit to China, meeting Xi in Beijing; the leaders vow deeper ties. UPDATE: visit 1–3 Dec, main talks 1 Dec.",
     src: "One Turn · IBC Global Times", scene: "summit" },
   { n: 2, kind: "lead", region: "Europe", place: "KYIV", field: "CONFLICT",
     head: "Russian strikes kill at least 25 across Ukraine",
@@ -29,7 +38,7 @@ const STORIES = [
     src: "One Turn (≥25 killed)", scene: "strikes" },
   { n: 3, kind: "lead", region: "Global", place: "WORLD", field: "CLIMATE",
     head: "November heat smashes record: +2.05°C",
-    body: "Global November averaged 2.05°C above pre-industrial — a level models did not expect until the 2030s. Fifteen days passed 2°C.",
+    body: "Global November averaged 2.05°C above pre-industrial — a level models did not expect until the 2030s. Fifteen days passed 2°C. UPDATE: Copernicus data released 2 Dec.",
     src: "AP via WNCW · Copernicus", scene: "heat" },
   // ---- CARDS (10) ----
   { n: 4, kind: "card", region: "Europe", place: "OSLO", field: "POLITICS",
@@ -74,20 +83,20 @@ const STORIES = [
     src: "Reuters via WNCY · WMO", scene: "elnino" },
   // ---- BRIEFS (22) ----
   { n: 14, kind: "brief", region: "Europe", place: "BRUSSELS", field: "POLITICS",
-    head: "Rubio warns Ukraine war could spread; Poland urges shooting down Russian missiles",
+    head: "Rubio warns Ukraine war could spread; Poland urges downing Russian missiles",
     src: "One Turn" },
   { n: 15, kind: "brief", region: "Europe", place: "MADRID", field: "POLITICS",
-    head: "Spain's Feijóo opens coalition talks with Vox after right-wing bloc wins majority",
+    head: "Spain's Feijóo opens coalition talks with Vox after right-wing win",
     src: "News Orbit Live" },
   { n: 16, kind: "brief", region: "Europe", place: "BALKANS", field: "WEATHER",
     head: "Siberian cold sweeps Balkans; temperatures plunge to −20°C",
     src: "w3space" },
   { n: 17, kind: "brief", region: "Europe", place: "LONDON", field: "SPORT",
-    head: "Newcastle 2–1 Man Utd; Arsenal held 1–1 at Brentford (matches 2 Dec)",
+    head: "Newcastle 2–1 Man Utd; Arsenal 1–1 at Brentford — UPDATE: matches 2 Dec",
     src: "Dave.sport" },
-  { n: 18, kind: "brief", region: "Europe", place: "FLORENCE", field: "CULTURE",
-    head: "Italy fines Netflix €420,000 over Michelangelo's David joke",
-    src: "Devdiscourse / Reuters" },
+  { n: 18, kind: "brief", region: "Americas", place: "WASHINGTON", field: "LAW",
+    head: "US Supreme Court divided over bans on AR-15-style rifles",
+    src: "Jabulani Radio" },
   { n: 19, kind: "brief", region: "Asia-Pacific", place: "KASHMIR", field: "POLITICS",
     head: "MP Rashid vote row: correction slip turns 'No' into 'Aye'",
     src: "Kashmir InFocus" },
@@ -112,9 +121,9 @@ const STORIES = [
   { n: 26, kind: "brief", region: "Americas", place: "WASHINGTON", field: "TECH",
     head: "Nvidia chief Huang faces lawmakers over chips reaching China",
     src: "One Turn" },
-  { n: 27, kind: "brief", region: "Americas", place: "BRAZIL", field: "SPORT",
-    head: "Brazil legend Palhinha dies in car accident at 58",
-    src: "Football Bureau" },
+  { n: 27, kind: "brief", region: "Africa", place: "SUDAN", field: "POLITICS",
+    head: "UAE quits Sudan Quad; Rubio urges truce — UPDATE: UAE exit 2 Dec",
+    src: "ZANN" },
   { n: 28, kind: "brief", region: "Middle East", place: "RIYADH", field: "CONFLICT",
     head: "Houthi missile debris injures four in Riyadh",
     src: "One Turn" },
@@ -125,7 +134,7 @@ const STORIES = [
     head: "Israel dismantles six settler outposts after church arson",
     src: "IBC Global Times" },
   { n: 31, kind: "brief", region: "Africa", place: "UNITED NATIONS", field: "HUMANITARIAN",
-    head: "UN chief warns of famine threat in Somalia, Sudan (warning 2 Dec)",
+    head: "UN warns famine in Somalia, Sudan — UPDATE: 2 Dec",
     src: "Hiiraan Online" },
   { n: 32, kind: "brief", region: "Africa", place: "CAPE TOWN", field: "CRIME",
     head: "S. Africa probes funeral fraud after 122 bodies found in Cape Town",
@@ -142,10 +151,10 @@ const STORIES = [
 ];
 
 const KPI = [
-  { v: "≥25", l: "killed in Ukraine strikes" },
+  { v: "at least 25", l: "killed in Ukraine strikes" },
   { v: "+2.05°C", l: "November heat record" },
   { v: "5,366", l: "Nepal flood dead" },
-  { v: "$1.5T", l: "US military budget ask" },
+  { v: "$1.5 trillion", l: "US military budget ask" },
   { v: "20,000", l: "bpd — Kenya oil starts" },
 ];
 
@@ -178,6 +187,7 @@ function regionParity() {
   return { tally, total, kinds };
 }
 const GATE = regionParity();
+const TIER_TALLY = STORIES.reduce((a, s) => { const t = tierOf(s); a[t] = (a[t] || 0) + 1; return a; }, {});
 const REGIONS = ["Europe", "Asia-Pacific", "Americas", "Middle East", "Africa", "Global"];
 const RCOLOR = { "Europe": "#1d4ed8", "Asia-Pacific": "#b45309", "Americas": "#047857", "Middle East": "#9d174d", "Africa": "#6d28d9", "Global": "#0f766e" };
 
@@ -300,8 +310,8 @@ if (Object.keys(SCENES).length !== 13) throw new Error(`scene count ${Object.key
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
 function leadHTML(s) {
   return `<div class="lead">
-    <div class="art">${scene(s.scene, 312, 108)}</div>
-    <div class="kick" style="color:${RCOLOR[s.region]}">${s.n} · ${esc(s.place)} — ${esc(s.field)}</div>
+    <div class="art">${scene(s.scene, 312, 88)}</div>
+    <div class="kick" style="color:${RCOLOR[s.region]}"><span>${s.n} · ${esc(s.place)} — ${esc(s.field)}</span><span class="tier" title="${TIER_WORD[tierOf(s)]}">${tierOf(s)}</span></div>
     <div class="lhead">${esc(s.head)}</div>
     <div class="lbody">${esc(s.body)}</div>
     <div class="lsrc">Source: ${esc(s.src)}</div>
@@ -309,15 +319,15 @@ function leadHTML(s) {
 }
 function cardHTML(s) {
   return `<div class="card">
-    <div class="art">${scene(s.scene, 186, 56)}</div>
-    <div class="kick" style="color:${RCOLOR[s.region]}">${s.n} · ${esc(s.place)} — ${esc(s.field)}</div>
+    <div class="art">${scene(s.scene, 186, 46)}</div>
+    <div class="kick" style="color:${RCOLOR[s.region]}"><span>${s.n} · ${esc(s.place)} — ${esc(s.field)}</span><span class="tier" title="${TIER_WORD[tierOf(s)]}">${tierOf(s)}</span></div>
     <div class="chead">${esc(s.head)}</div>
     <div class="cbody">${esc(s.body)}</div>
     <div class="csrc">Source: ${esc(s.src)}</div>
   </div>`;
 }
 function briefHTML(s) {
-  return `<div class="brief"><span class="bnum" style="color:${RCOLOR[s.region]}">${s.n}</span> ${esc(s.head)} <span class="bsrc">— ${esc(s.src)}</span></div>`;
+  return `<div class="brief"><span class="bnum" style="color:${RCOLOR[s.region]}">${s.n}</span><span class="btier" title="${TIER_WORD[tierOf(s)]}">${tierOf(s)}</span> ${esc(s.head)} <span class="bsrc">— ${esc(s.src)}</span></div>`;
 }
 
 function buildPage() {
@@ -336,44 +346,50 @@ function buildPage() {
 *{box-sizing:border-box;margin:0;padding:0}
 body{width:1024px;height:1024px;overflow:hidden;background:#fdfbf7;color:#111;
 font-family:"DejaVu Sans","Liberation Sans",Arial,sans-serif}
-.page{padding:8px 16px 6px}
-.mast{border-bottom:3px double #111;padding-bottom:4px}
-.mast h1{font-family:Georgia,"Liberation Serif",serif;font-size:40px;line-height:1;letter-spacing:1px;text-align:center}
-.dateline{display:flex;justify-content:space-between;font-size:12.5px;font-weight:bold;margin-top:4px}
+.page{padding:5px 16px 4px}
+.mast{border-bottom:3px double #111;padding-bottom:3px}
+.mast h1{font-family:Georgia,"Liberation Serif",serif;font-size:41px;line-height:1;letter-spacing:1px;text-align:center}
+.dateline{display:flex;justify-content:space-between;font-size:12.5px;font-weight:bold;margin-top:3px}
 .subline{text-align:center;font-size:12px;margin-top:2px;color:#333}
-.kpis{display:flex;gap:8px;margin:5px 0 6px}
-.kpi{flex:1;border:1.5px solid #111;padding:3px 6px;text-align:center;background:#fff}
-.kval{font-size:18px;font-weight:bold;color:#b91c1c;line-height:1.1}
+.reaudit{text-align:center;font-size:10px;font-weight:bold;letter-spacing:1px;color:#b91c1c;margin-top:2px}
+.kpis{display:flex;gap:8px;margin:3px 0 3px}
+.kpi{flex:1;border:1.5px solid #111;padding:2px 6px;text-align:center;background:#fff}
+.kval{font-size:19px;font-weight:bold;color:#b91c1c;line-height:1.1}
 .klab{font-size:9.5px;line-height:1.15;margin-top:1px}
 .leads{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
-.lead{border:1.5px solid #111;background:#fff;padding:6px 7px 5px}
+.lead{border:1.5px solid #111;background:#fff;padding:4px 7px 3px}
 .art svg{display:block;width:100%}
-.kick{font-size:10px;font-weight:bold;margin-top:5px}
-.lhead{font-family:Georgia,"Liberation Serif",serif;font-size:15px;font-weight:bold;line-height:1.15;margin-top:2px}
+.kick{display:flex;justify-content:space-between;align-items:baseline;font-size:10px;font-weight:bold;margin-top:4px}
+.tier{font-size:8.5px;font-weight:bold;color:#b91c1c;border:1px solid #b91c1c;padding:0 3px;margin-left:4px;white-space:nowrap}
+.lhead{font-family:Georgia,"Liberation Serif",serif;font-size:17px;font-weight:bold;line-height:1.15;margin-top:2px}
 .lbody{font-size:11px;line-height:1.3;margin-top:3px}
 .lsrc{font-size:9.5px;font-style:italic;color:#444;margin-top:3px}
-.cards{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:6px}
-.card{border:1px solid #999;background:#fff;padding:5px 6px 4px}
-.card .kick{font-size:9px;margin-top:4px}
-.chead{font-size:11px;font-weight:bold;line-height:1.2;margin-top:2px}
+.cards{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:4px}
+.card{border:1px solid #999;background:#fff;padding:3px 6px 3px}
+.card .kick{font-size:9px;margin-top:3px}
+.chead{font-size:11.5px;font-weight:bold;line-height:1.2;margin-top:2px}
 .cbody{font-size:10px;line-height:1.25;margin-top:2px}
-.csrc{font-size:8.5px;font-style:italic;color:#444;margin-top:2px}
-.briefsec{margin-top:7px}
+.csrc{font-size:9px;font-style:italic;color:#444;margin-top:2px}
+.briefsec{margin-top:4px}
 .briefsec h2{font-size:11.5px;letter-spacing:1px;border-bottom:1.5px solid #111;padding-bottom:2px}
-.briefcols{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;margin-top:3px}
-.brief{font-size:10.5px;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.briefcols{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;margin-top:2px}
+.brief{font-size:10.5px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bnum{font-weight:bold}
+.btier{font-size:9px;font-weight:bold;color:#b91c1c;margin-left:3px}
 .bsrc{font-size:9.5px;font-style:italic;color:#555}
-.regionbar{display:flex;margin-top:6px}
+.regionbar{display:flex;margin-top:4px}
 .seg{color:#fff;font-size:10px;font-weight:bold;text-align:center;padding:3px 0;white-space:nowrap;overflow:hidden}
-.foot{border-top:2px solid #111;margin-top:5px;padding-top:4px;font-size:9.5px;line-height:1.35;color:#222}
+.foot{border-top:2px solid #111;margin-top:3px;padding-top:2px;font-size:9.5px;line-height:1.3;color:#222}
 .foot b{color:#b91c1c}
-.footline{text-align:center;font-size:9px;color:#666;margin-top:4px}
+.tierleg{text-align:center;font-size:9.5px;color:#333;margin-top:3px}
+.tierleg b{color:#b91c1c}
+.footline{text-align:center;font-size:9px;color:#666;margin-top:3px}
 </style></head><body><div class="page">
 <div class="mast">
 <h1>THE WORLD IN ONE PAGE</h1>
 <div class="dateline"><span>THURSDAY, 3 DECEMBER 2026</span><span>35 STORIES · 6 REGIONS</span></div>
-<div class="subline">Kim meets Xi in Beijing &nbsp;·&nbsp; Russian strikes kill at least 25 in Ukraine &nbsp;·&nbsp; November heat hits +2.05°C</div>
+<div class="subline">Kim's 1st state visit to China &nbsp;·&nbsp; Russian strikes kill at least 25 in Ukraine &nbsp;·&nbsp; November heat hits +2.05°C</div>
+<div class="reaudit">DATE RE-AUDITED · EVERY STORY CARRIES A PROOF TAG</div>
 </div>
 <div class="kpis">${kpi}</div>
 <div class="leads">${leads.map(leadHTML).join("")}</div>
@@ -382,7 +398,8 @@ font-family:"DejaVu Sans","Liberation Sans",Arial,sans-serif}
 <div class="briefcols"><div>${colA.map(briefHTML).join("")}</div><div>${colB.map(briefHTML).join("")}</div></div></div>
 <div class="regionbar">${bar}</div>
 <div class="foot"><b>DATE CHECK.</b> ${esc(DATE_CHECK)}</div>
-<div class="footline">All stories dated 3 December 2026. Borderline items (event 1–2 Dec, covered 3 Dec) are marked UPDATE. Sources per story; full list in SOURCES.md.</div>
+<div class="tierleg"><b>PROOF TAGS:</b> O = OFFICIAL (official statement) · C = CONFIRMED (Reuters/AP/wire) · R = REPORTED (single-outlet report) · L = CLAIM (unverified). This page: 2 CONFIRMED, 33 REPORTED.</div>
+<div class="footline">All stories published or updated 3 December 2026; borderline items marked UPDATE. Sources per story; full list in SOURCES.md.</div>
 </div></body></html>`;
 }
 
@@ -405,6 +422,7 @@ function findBrowser() {
 }
 
 function main() {
+  console.log(`tiers: ${JSON.stringify(TIER_TALLY)} (must be 2 CONFIRMED + 33 REPORTED)`);
   mkdirSync(OUT, { recursive: true });
   writeFileSync(PAGE, buildPage());
   const browser = findBrowser();

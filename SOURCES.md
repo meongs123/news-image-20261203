@@ -4,10 +4,18 @@ One line per story, in page order. URLs are the pages the researcher read on
 3 Dec 2026 (aggregator pages where the wire original was not directly
 reachable). Full research notes: `../research.md` in the workdir (not in repo).
 
+## Proof tags (tiers)
+Every story on the page carries a one-letter tier badge: O = OFFICIAL
+(official/primary statement), C = CONFIRMED (Reuters/AP or a major wire),
+R = REPORTED (single-outlet report), L = CLAIM (unverified claim). Tally for
+this page: 2 CONFIRMED (#3 November heat — AP + Copernicus; #13 El Niño —
+Reuters + WMO), 33 REPORTED, 0 OFFICIAL, 0 CLAIM. Tiers are set from source
+strength in `research.md` and default to REPORTED when in doubt.
+
 ## Leads
-1. Kim meets Xi in Beijing — One Turn, https://oneturn.news/news/ ; IBC Global Times, https://ibcglobaltimes.com/category/world/
+1. Kim meets Xi in Beijing — One Turn, https://oneturn.news/news/ ; IBC Global Times, https://ibcglobaltimes.com/category/world/ (state visit 1–3 Dec; main talks 1 Dec — marked UPDATE on the page)
 2. Russian strikes kill at least 25 across Ukraine — One Turn, https://oneturn.news/news/ (≥25 killed; IBC Global Times same day reported ≥17 — this page uses the One Turn figure with attribution, not a mix)
-3. November heat +2.05°C — AP via WNCW, https://www.wncw.org/2026-12-03/crazy-november-record-heat-hit-levels-not-expected-until-the-2030s (Copernicus data)
+3. November heat +2.05°C — AP via WNCW, https://www.wncw.org/2026-12-03/crazy-november-record-heat-hit-levels-not-expected-until-the-2030s (Copernicus data released 2 Dec — marked UPDATE on the page)
 
 ## Picture cards
 4. Norway ousts Nobel chair — VidiaNews, https://vidianews.com/news/59558-norway-ousts-nobel-peace-prize-chair-in-rare-move ; MetroPunch, https://metropunch.com/norways-labour-party-drops-nobel-peace-prize-committee-chair/
@@ -26,7 +34,7 @@ reachable). Full research notes: `../research.md` in the workdir (not in repo).
 15. Spain Feijóo coalition talks — News Orbit Live, https://newsorbitlive.com/section/politics
 16. Balkan cold −20°C — w3space Global News, https://www.w3space.eu/economy
 17. Newcastle 2–1 Man Utd; Arsenal 1–1 Brentford — Dave.sport, https://dave.sport/daily-talking-points/daily-talking-points-3-december-2026/
-18. Italy fines Netflix €420,000 — Devdiscourse (Reuters Entertainment Summary), https://www.devdiscourse.com/article/international/4015666-reuters-entertainment-news-summary
+18. US Supreme Court divided over AR-15-style rifle bans — Jabulani Radio, https://jabulaniradio.com/rss/top-international-news-17
 19. Kashmir MP Rashid vote row — Kashmir InFocus, https://kashmirinfocus.com/2026/12/engineer-rashid-vote-row-correction-slip-ruhullah-aip/
 20. Sensex / Nifty dip — The Hindu BusinessLine, https://www.thehindubusinessline.com/markets/sensex-nifty-erase-early-gains-trade-lower-ahead-of-rbi-policy/article71772268.ece
 21. Yen breaks ¥160; China space weapon — The Japan Times, front page 3 Dec 2026 (via Threads, https://www.threads.com/@thejapantimes/post/DgeExKfD9m9)
@@ -35,7 +43,7 @@ reachable). Full research notes: `../research.md` in the workdir (not in repo).
 24. Sony AI-music tracing — Gadgets 360, https://turbo.gadgets360.com/en/ai/sony-group-developed-technology-detect-identify-original-music-ai-generated-songs-report-11030991 (Nikkei Asia report)
 25. Dollar and yields climb — One Turn, https://oneturn.news/news/
 26. Nvidia chief Huang faces lawmakers — One Turn, https://oneturn.news/news/
-27. Palhinha dies at 58 — Football Bureau, https://footballbureau.com/en
+27. UAE pulls out of Sudan peace Quad; Rubio urges 60–90-day humanitarian ceasefire — ZANN, https://www.zann.co.za/article/uae-pulls-out-of-the-four-nation-quad-seeking-to-end-sudans-war-as-rubio-urges-a-humanitarian-ceasefire (UAE announcement 2 Dec; Rubio response covered 3 Dec — marked UPDATE on the page)
 28. Houthi debris injures four in Riyadh — One Turn, https://oneturn.news/news/
 29. LNG carrier hit in Hormuz — IBC Global Times, https://ibcglobaltimes.com/category/world/
 30. Israel dismantles six settler outposts — IBC Global Times, https://ibcglobaltimes.com/category/world/
