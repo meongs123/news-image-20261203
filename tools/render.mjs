@@ -156,6 +156,7 @@ const KPI = [
   { v: "5,366", l: "Nepal flood dead" },
   { v: "$1.5 trillion", l: "US military budget ask" },
   { v: "20,000", l: "bpd — Kenya oil starts" },
+  { v: "49M", l: "more at risk — El Niño" },
 ];
 
 const DATE_CHECK =
