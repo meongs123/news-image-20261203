@@ -4,14 +4,16 @@
 // 2800px and downscaled to entry.png 1024x1024. Content (data.mjs) is
 // byte-identical to tools/render.mjs; only the emission changed.
 //
-// Layout (v2-adopt, hand-computed; all text is <text> with manual wrapping —
+// Layout (v2-fix, hand-computed; all text is <text> with manual wrapping —
 // resvg cannot render HTML/CSS, so nothing may overflow or clip):
-//   masthead navy band 0-152 (headline, subline, 6 KPI cells, proof line)
-//   leads 160-344 (184 tall, scene 66) · cards 352-492 / 500-640 (140 tall)
-//   map band 648-758 (110 tall, 13 numbered pins) · briefs header 770,
-//   rule 776, rows 788 + k*13 (11 rows, last 918) · region bar 930-945
-//   foot rule 951, DATE CHECK 963/975/987, PROOF TAGS 999, last line 1011,
-//   bottom margin ~13px (v1 left ~53px blank).
+//   masthead navy band 0-152 (nameplate serif 30 gold, date serif 18,
+//   subline, 6 KPI cells, proof line)
+//   leads 160-360 (200 tall, scene 80) · cards 372-520 / 532-680 (148 tall,
+//   scene 44) · briefs header 696, rule 702, rows 714 + k*15 (11 rows,
+//   last 864) · region bar 878-894 · foot rule 902, DATE CHECK 914/927/940,
+//   PROOF TAGS 954, last line 966, bottom margin ~58px (v1 ~53px).
+//   Map band REMOVED (Red Team MAYOR-1: geography wrong, unreadable at
+//   300px; its 110px returned to leads/cards/briefs). No map code remains.
 //
 // Fonts (bundled in tools/fonts/, see FONTS-LICENSE.md): Liberation Serif
 // for serif (masthead, lead heads, in-scene text), DejaVu Sans for body
@@ -149,14 +151,16 @@ function kickRow(s, x, rightX, baselineY, size) {
 }
 
 // ---------------------------------------------------------------- masthead
-// v2: dark navy full-bleed band (user-render style), white serif headline,
-// gold small-caps nameplate, 6 KPI cells inside the band, red proof line.
+// v2-fix: nameplate restored as the main masthead title (serif gold 30px,
+// Red Team MAYOR-3 — in v2 it was an 11px kicker and the page read as
+// "date + numbers" at 300px); date is the second line (serif white 18px).
+// Dark navy full-bleed band, 6 KPI cells inside, red proof line.
 const NAVY = "#0e1a2e";
 const GOLD = "#d4a437";
 function masthead() {
-  const name = S(SANS, 11, "bold", "normal", 2);
+  const name = S(SERIF, 30, "bold");
   const meta = S(SANS, 10, "bold", "normal", 1);
-  const h1 = S(SERIF, 40, "bold");
+  const h1 = S(SERIF, 18, "bold");
   const sub = S(SANS, 12);
   const rea = S(SANS, 9.5, "bold", "normal", 1);
   const wName = measureStr("THE WORLD IN ONE PAGE", name);
@@ -169,11 +173,11 @@ function masthead() {
   if (wSub > CW) warn(`masthead subline too wide: ${wSub}`);
   if (wRea > CW) warn(`proof line too wide: ${wRea}`);
   return `<rect x="0" y="0" width="1024" height="152" fill="${NAVY}"/>` +
-    text(MX, 24, name, ` fill="${GOLD}"`, "THE WORLD IN ONE PAGE") +
-    text(RIGHT, 24, meta, ` text-anchor="end" fill="#cbd5e1"`, "35 STORIES · 6 REGIONS") +
-    text(MX, 64, h1, ` fill="#fff"`, "Thursday 3 December 2026") +
-    text(MX, 84, sub, ` fill="#dbe4f0"`, "Kim's 1st state visit to China · Russian strikes kill at least 25 in Ukraine · November heat hits +2.05°C") +
-    `<line x1="${MX}" y1="92" x2="${RIGHT}" y2="92" stroke="${GOLD}" stroke-width="1"/>` +
+    text(MX, 38, name, ` fill="${GOLD}"`, "THE WORLD IN ONE PAGE") +
+    text(RIGHT, 30, meta, ` text-anchor="end" fill="#cbd5e1"`, "35 STORIES · 6 REGIONS") +
+    text(MX, 62, h1, ` fill="#fff"`, "Thursday 3 December 2026") +
+    text(MX, 82, sub, ` fill="#dbe4f0"`, "Kim's 1st state visit to China · Russian strikes kill at least 25 in Ukraine · November heat hits +2.05°C") +
+    `<line x1="${MX}" y1="90" x2="${RIGHT}" y2="90" stroke="${GOLD}" stroke-width="1"/>` +
     `<text x="512" y="147" font-family="${SANS}" font-size="9.5" font-weight="bold" letter-spacing="1" fill="#f87171" text-anchor="middle">DATE RE-AUDITED · EVERY STORY CARRIES A PROOF TAG</text>`;
 }
 
@@ -198,38 +202,40 @@ function kpis() {
 }
 
 // ---------------------------------------------------------------- leads
-// v2: box 160-344 (184 tall). Scene 66px, kick 240, head 261.
+// v2-fix: box 160-360 (200 tall). Scene 80px (was 64) — visible slice of
+// the 320x150 scene is now ~55.6% (was 44.5%). Kick 256, head 275.
 function leadBlock(s, colX) {
   const x = colX + 8.5;
   const w = 307;
   const rightX = colX + 315.5;
-  let out = `<rect x="${colX}" y="160" width="324" height="184" fill="#fff" stroke="${INK}" stroke-width="1.5"/>`;
-  out += `<svg x="${f1(x)}" y="165.5" width="307" height="64" viewBox="0 0 320 150" preserveAspectRatio="xMidYMid slice">${sceneInner(s.scene)}</svg>`;
-  out += kickRow(s, x, rightX, 240, 10);
+  let out = `<rect x="${colX}" y="160" width="324" height="200" fill="#fff" stroke="${INK}" stroke-width="1.5"/>`;
+  out += `<svg x="${f1(x)}" y="165.5" width="307" height="80" viewBox="0 0 320 150" preserveAspectRatio="xMidYMid slice">${sceneInner(s.scene)}</svg>`;
+  out += kickRow(s, x, rightX, 256, 10);
   const headSt = S(SERIF, 17, "bold");
   const heads = wrapText(s.head, headSt, w);
-  let y = 259;
+  let y = 275;
   for (const ln of heads) { out += text(x, y, headSt, "", esc(ln)); y += 19; }
   const bodySt = S(SANS, 11);
   const bodies = wrapText(s.body, bodySt, w);
-  y = (259 + (heads.length - 1) * 19) + 15;
+  y = (275 + (heads.length - 1) * 19) + 15;
   for (const ln of bodies) { out += text(x, y, bodySt, "", esc(ln)); y += 13.8; }
   const srcY = y - 13.8 + 17;
   out += text(x, srcY, S(ITAL, 9.5, "normal", "italic"), ` fill="#444"`, `Source: ${esc(s.src)}`);
-  if (srcY + 3 > 344) warn(`lead ${s.n} source overflows box bottom: baseline ${srcY}`);
+  if (srcY + 3 > 360) warn(`lead ${s.n} source overflows box bottom: baseline ${srcY}`);
   return out;
 }
 
 // ---------------------------------------------------------------- cards
-// v2: rows 352-492 / 500-640 (140 tall). Scene 38px, kick rowTop+54.
+// v2-fix: rows 372-520 / 532-680 (148 tall). Scene 44px (was 36) — visible
+// slice now ~52.7% (was 43.1%). Kick rowTop+58, scene ends rowTop+48.
 function cardBlock(s, colX, rowTop) {
   const x = colX + 7;
   const w = 178;
   const rightX = colX + 185;
-  const rowH = 140;
+  const rowH = 148;
   let out = `<rect x="${colX}" y="${rowTop}" width="192" height="${rowH}" fill="#fff" stroke="#999" stroke-width="1"/>`;
-  out += `<svg x="${f1(x)}" y="${rowTop + 4}" width="178" height="36" viewBox="0 0 320 150" preserveAspectRatio="xMidYMid slice">${sceneInner(s.scene)}</svg>`;
-  const kickY = rowTop + 52;
+  out += `<svg x="${f1(x)}" y="${rowTop + 4}" width="178" height="44" viewBox="0 0 320 150" preserveAspectRatio="xMidYMid slice">${sceneInner(s.scene)}</svg>`;
+  const kickY = rowTop + 58;
   out += kickRow(s, x, rightX, kickY, 9);
   const headSt = S(SANS, 11.5, "bold");
   const heads = wrapText(s.head, headSt, w);
@@ -242,58 +248,6 @@ function cardBlock(s, colX, rowTop) {
   const srcY = y - 12 + 11;
   out += text(x, srcY, S(ITAL, 9, "normal", "italic"), ` fill="#444"`, `Source: ${esc(s.src)}`);
   if (srcY + 3 > rowTop + rowH) warn(`card ${s.n} source overflows box bottom: baseline ${srcY}`);
-  return out;
-}
-
-// ---------------------------------------------------------------- map band
-// v2: "WHERE IT HAPPENED" — stylised world strip (hand-drawn continents,
-// Europe deliberately widened so the three European pins stay distinct).
-// 13 numbered pins = the 13 picture stories; numbers match story numbers.
-// Pin coordinates are map-local (0..992 x 0..84); the Atlantic pin (3) marks
-// the GLOBAL climate story, which has no single location.
-const MAP_PINS = [
-  { n: 1, x: 758, y: 28 },   // Beijing
-  { n: 2, x: 512, y: 28 },   // Kyiv
-  { n: 3, x: 352, y: 60 },   // World (Atlantic = global)
-  { n: 4, x: 462, y: 18 },   // Oslo
-  { n: 5, x: 636, y: 44 },   // New Delhi
-  { n: 6, x: 836, y: 60 },   // Papua
-  { n: 7, x: 658, y: 40 },   // Kathmandu
-  { n: 8, x: 200, y: 28 },   // Washington (law)
-  { n: 9, x: 76, y: 40 },    // California
-  { n: 10, x: 218, y: 40 },  // Washington (budget) — offset from pin 8
-  { n: 11, x: 552, y: 42 },  // Riyadh
-  { n: 12, x: 538, y: 62 },  // Turkana
-  { n: 13, x: 476, y: 34 },  // Geneva
-];
-function mapBand() {
-  const numSt = S(SANS, 8, "bold");
-  let out = `<rect x="${MX}" y="648" width="${CW}" height="110" fill="#e8eef4" stroke="#999" stroke-width="1"/>` +
-    `<text x="${MX}" y="662" font-family="${SANS}" font-size="11" font-weight="bold" letter-spacing="1">WHERE IT HAPPENED</text>` +
-    `<text x="${RIGHT}" y="662" font-family="${SANS}" font-size="9" fill="#555" text-anchor="end">PINS 1–13 · NUMBERS MATCH THE STORY NUMBERS</text>`;
-  // Continents (map-local coords, ocean = panel fill).
-  out += `<g transform="translate(16 668)" fill="#b9c7d6" stroke="#fff" stroke-width="1">` +
-    `<path d="M58 14 L120 6 L185 10 L232 22 L218 40 L160 48 L96 46 L58 32 Z"/>` +
-    `<path d="M252 6 L272 4 L276 14 L258 16 Z"/>` +
-    `<path d="M228 52 L262 48 L282 62 L262 80 L238 72 L226 60 Z"/>` +
-    `<path d="M448 14 L516 10 L528 26 L500 40 L462 38 L444 26 Z"/>` +
-    `<path d="M452 44 L536 42 L560 56 L540 78 L492 80 L462 64 L448 52 Z"/>` +
-    `<path d="M528 10 L700 4 L860 10 L905 26 L860 44 L780 52 L680 50 L600 46 L560 48 L545 34 Z"/>` +
-    `<ellipse cx="790" cy="58" rx="10" ry="4"/><ellipse cx="810" cy="62" rx="8" ry="4"/><ellipse cx="770" cy="60" rx="7" ry="3"/>` +
-    `<ellipse cx="836" cy="60" rx="16" ry="6"/>` +
-    `<path d="M798 64 L862 62 L872 74 L830 80 L800 76 Z"/>` +
-    `<ellipse cx="446" cy="22" rx="4" ry="3"/>` +
-    `</g>`;
-  for (const p of MAP_PINS) {
-    const cx = MX + p.x, cy = 668 + p.y;
-    out += `<circle cx="${cx}" cy="${cy}" r="6.5" fill="${RED}" stroke="#fff" stroke-width="1.5"/>` +
-      text(cx, cy + 2.8, numSt, ` text-anchor="middle" fill="#fff"`, String(p.n));
-  }
-  // Min-separation guard (Europe pins must not clump at 300px).
-  for (let i = 0; i < MAP_PINS.length; i++) for (let j = i + 1; j < MAP_PINS.length; j++) {
-    const dx = MAP_PINS[i].x - MAP_PINS[j].x, dy = MAP_PINS[i].y - MAP_PINS[j].y;
-    if (Math.hypot(dx, dy) < 18) warn(`map pins ${MAP_PINS[i].n} and ${MAP_PINS[j].n} only ${Math.hypot(dx, dy).toFixed(1)}px apart`);
-  }
   return out;
 }
 
@@ -336,14 +290,14 @@ function briefs() {
   const briefList = STORIES.filter((s) => s.kind === "brief");
   const half = Math.ceil(briefList.length / 2);
   const cols = [briefList.slice(0, half), briefList.slice(half)];
-  let out = `<text x="${MX}" y="770" font-family="${SANS}" font-size="11.5" font-weight="bold" letter-spacing="1">THE REST OF THE DAY — 22 BRIEFS</text>` +
-    `<line x1="${MX}" y1="776" x2="${RIGHT}" y2="776" stroke="${INK}" stroke-width="1.5"/>`;
+  let out = `<text x="${MX}" y="696" font-family="${SANS}" font-size="11.5" font-weight="bold" letter-spacing="1">THE REST OF THE DAY — 22 BRIEFS</text>` +
+    `<line x1="${MX}" y1="702" x2="${RIGHT}" y2="702" stroke="${INK}" stroke-width="1.5"/>`;
   cols.forEach((col, ci) => {
     const x = ci === 0 ? MX : 565;
     const maxW = ci === 0 ? 531 : 459; // measured Chromium geometry (see briefRow)
     const clip = ci === 0 ? "briefColA" : "briefColB";
     out += `<g clip-path="url(#${clip})">`;
-    col.forEach((s, k) => { out += briefRow(s, x, 788 + k * 13, maxW); });
+    col.forEach((s, k) => { out += briefRow(s, x, 714 + k * 15, maxW); });
     out += `</g>`;
   });
   return out;
@@ -359,8 +313,8 @@ function regionBar() {
     const label = `${r.toUpperCase()} ${c}`;
     const st = S(SANS, 10, "bold");
     if (measureStr(label, st) > w - 6) warn(`region label too wide: ${label}`);
-    out += `<rect x="${f1(x)}" y="930" width="${f1(w)}" height="15" fill="${RCOLOR[r]}"/>` +
-      `<text x="${f1(x + w / 2)}" y="941" font-family="${SANS}" font-size="10" font-weight="bold" fill="#fff" text-anchor="middle">${label}</text>`;
+    out += `<rect x="${f1(x)}" y="878" width="${f1(w)}" height="16" fill="${RCOLOR[r]}"/>` +
+      `<text x="${f1(x + w / 2)}" y="890" font-family="${SANS}" font-size="10" font-weight="bold" fill="#fff" text-anchor="middle">${label}</text>`;
     x += w;
   }
   return out;
@@ -375,9 +329,9 @@ function footer() {
   const lines = wrapText(DATE_CHECK, bodySt, CW, prefixW);
   if (process.env.DEBUG_WRAP) lines.forEach((ln, i) => console.error(`DATE CHECK L${i + 1}: ${ln}`));
   if (lines.length !== 3) warn(`DATE CHECK wrapped to ${lines.length} lines (Chromium: 3) — footer layout will shift`);
-  let out = `<rect x="${MX}" y="951" width="${CW}" height="2" fill="${INK}"/>`;
+  let out = `<rect x="${MX}" y="902" width="${CW}" height="2" fill="${INK}"/>`;
   lines.forEach((ln, i) => {
-    const y = 963 + i * 12;
+    const y = 914 + i * 13;
     if (i === 0) {
       out += `<text x="${MX}" y="${f1(y)}" font-family="${SANS}" font-size="9.5">${tspan(esc(prefix), boldSt, ` fill="${RED}"`)}${tspan(esc(ln), bodySt, ` fill="#222"`)}</text>`;
     } else {
@@ -389,8 +343,8 @@ function footer() {
   const legText = "O = OFFICIAL (official statement) · C = CONFIRMED (Reuters/AP/wire) · R = REPORTED (single-outlet report) · L = CLAIM (unverified). This page: 2 CONFIRMED, 33 REPORTED.";
   const legW = measureStr("PROOF TAGS: ", legBold) + measureStr(legText, legRest);
   if (legW > CW) warn(`tier legend too wide: ${legW.toFixed(1)}`);
-  out += `<text x="512" y="999" font-family="${SANS}" font-size="9.5" text-anchor="middle">${tspan("PROOF TAGS: ", legBold, ` fill="${RED}"`)}${tspan(esc(legText), legRest, ` fill="#333"`)}</text>`;
-  out += `<text x="512" y="1011" font-family="${SANS}" font-size="9" fill="#666" text-anchor="middle">All stories published or updated 3 December 2026; borderline items marked UPDATE. Sources per story; full list in SOURCES.md.</text>`;
+  out += `<text x="512" y="954" font-family="${SANS}" font-size="9.5" text-anchor="middle">${tspan("PROOF TAGS: ", legBold, ` fill="${RED}"`)}${tspan(esc(legText), legRest, ` fill="#333"`)}</text>`;
+  out += `<text x="512" y="966" font-family="${SANS}" font-size="9" fill="#666" text-anchor="middle">All stories published or updated 3 December 2026; borderline items marked UPDATE. Sources per story; full list in SOURCES.md.</text>`;
   return out;
 }
 
@@ -402,8 +356,8 @@ function buildSVG() {
   const cardX = [16, 216, 416, 616, 816];
   let inner = masthead() + kpis();
   leads.forEach((s, i) => { inner += leadBlock(s, leadX[i]); });
-  cards.forEach((s, i) => { inner += cardBlock(s, cardX[i % 5], i < 5 ? 352 : 500); });
-  inner += mapBand() + briefs() + regionBar() + footer();
+  cards.forEach((s, i) => { inner += cardBlock(s, cardX[i % 5], i < 5 ? 372 : 532); });
+  inner += briefs() + regionBar() + footer();
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024"><defs><clipPath id="briefColA"><rect x="16" y="0" width="531" height="1024"/></clipPath><clipPath id="briefColB"><rect x="565" y="0" width="459" height="1024"/></clipPath></defs><rect width="1024" height="1024" fill="${PAPER}"/>${inner}</svg>`;
 }
 

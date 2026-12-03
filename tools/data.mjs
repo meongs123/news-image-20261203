@@ -203,23 +203,23 @@ const SCENES = {
   summit(w, h) { return svgOpen(w, h) + `
 <defs><linearGradient id="summit-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdf6e0"/><stop offset="1" stop-color="#f3e2b3"/></linearGradient></defs>
 <rect width="320" height="150" fill="url(#summit-sky)"/>
-<rect y="78" width="320" height="8" fill="#d9a441"/><rect y="86" width="320" height="64" fill="#f6ead0"/>
-<g fill="#c9922e"><rect x="18" y="72" width="76" height="6"/><path d="M22 72 L30 58 L82 58 L90 72 Z"/>
-<rect x="30" y="46" width="52" height="12"/><path d="M34 46 L40 34 L72 34 L78 46 Z"/>
-<rect x="40" y="24" width="32" height="10"/><path d="M44 24 L48 14 L64 14 L68 24 Z"/><rect x="54" y="8" width="4" height="6"/></g>
+<rect y="90" width="320" height="8" fill="#d9a441"/><rect y="98" width="320" height="52" fill="#f6ead0"/>
+<g fill="#c9922e"><rect x="18" y="84" width="76" height="6"/><path d="M22 84 L30 70 L82 70 L90 84 Z"/>
+<rect x="30" y="58" width="52" height="12"/><path d="M34 58 L40 46 L72 46 L78 58 Z"/>
+<rect x="40" y="36" width="32" height="10"/><path d="M44 36 L48 26 L64 26 L68 36 Z"/><rect x="54" y="20" width="4" height="6"/></g>
 <path d="M0 150 L0 118 L96 104 L150 150 Z" fill="#5aa99a"/><path d="M0 150 L0 128 L70 118 L120 150 Z" fill="#3f8a7d"/>
 <path d="M320 150 L320 118 L224 104 L170 150 Z" fill="#5aa99a"/><path d="M320 150 L320 128 L250 118 L200 150 Z" fill="#3f8a7d"/>
 <rect x="140" y="104" width="40" height="46" fill="#efe3c2"/>
-<g stroke="#1f2937" stroke-width="2"><line x1="150" y1="16" x2="150" y2="132"/><line x1="192" y1="16" x2="192" y2="132"/></g>
+<g stroke="#1f2937" stroke-width="2"><line x1="150" y1="16" x2="150" y2="150"/><line x1="192" y1="16" x2="192" y2="150"/></g>
 <circle cx="150" cy="14" r="2.5" fill="#1f2937"/><circle cx="192" cy="14" r="2.5" fill="#1f2937"/>
-<rect x="144" y="130" width="12" height="4" fill="#1f2937"/><rect x="186" y="130" width="12" height="4" fill="#1f2937"/>
-<rect x="96" y="24" width="52" height="30" fill="#de2910" stroke="#7f1d1d" stroke-width="1"/>
-<polygon points="${starPts(108, 36, 6, 2.5)}" fill="#ffde00"/>
-<polygon points="${starPts(126, 30, 2.2, 0.9)}" fill="#ffde00"/><polygon points="${starPts(132, 36, 2.2, 0.9)}" fill="#ffde00"/>
-<polygon points="${starPts(129, 44, 2.2, 0.9)}" fill="#ffde00"/><polygon points="${starPts(121, 45, 2.2, 0.9)}" fill="#ffde00"/>
-<rect x="194" y="24" width="52" height="30" fill="#ed1c24" stroke="#7f1d1d" stroke-width="1"/>
-<rect x="194" y="24" width="52" height="5" fill="#024fa2"/><rect x="194" y="49" width="52" height="5" fill="#024fa2"/>
-<circle cx="220" cy="39" r="8" fill="#fff"/><polygon points="${starPts(220, 39, 6.5, 2.6)}" fill="#ed1c24"/>
+<rect x="144" y="146" width="12" height="4" fill="#1f2937"/><rect x="186" y="146" width="12" height="4" fill="#1f2937"/>
+<rect x="96" y="40" width="52" height="30" fill="#de2910" stroke="#7f1d1d" stroke-width="1"/>
+<polygon points="${starPts(108, 52, 6, 2.5)}" fill="#ffde00"/>
+<polygon points="${starPts(126, 46, 2.2, 0.9)}" fill="#ffde00"/><polygon points="${starPts(132, 52, 2.2, 0.9)}" fill="#ffde00"/>
+<polygon points="${starPts(129, 60, 2.2, 0.9)}" fill="#ffde00"/><polygon points="${starPts(121, 61, 2.2, 0.9)}" fill="#ffde00"/>
+<rect x="194" y="40" width="52" height="30" fill="#ed1c24" stroke="#7f1d1d" stroke-width="1"/>
+<rect x="194" y="40" width="52" height="5" fill="#024fa2"/><rect x="194" y="65" width="52" height="5" fill="#024fa2"/>
+<circle cx="220" cy="55" r="8" fill="#fff"/><polygon points="${starPts(220, 55, 6.5, 2.6)}" fill="#ed1c24"/>
 </svg>`; },
   strikes(w, h) { return svgOpen(w, h) + `
 <defs><linearGradient id="strikes-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2e425f"/><stop offset="0.55" stop-color="#7d8aa5"/><stop offset="0.8" stop-color="#f2c184"/><stop offset="1" stop-color="#f2c184"/></linearGradient></defs>
@@ -227,8 +227,8 @@ const SCENES = {
 <g fill="#55648a"><rect x="10" y="70" width="26" height="40"/><rect x="42" y="58" width="20" height="52"/><rect x="70" y="76" width="30" height="34"/>
 <rect x="180" y="66" width="24" height="44"/><rect x="210" y="74" width="18" height="36"/><rect x="290" y="70" width="22" height="40"/></g>
 <ellipse cx="140" cy="58" rx="14" ry="6" fill="#b8c0cf" opacity="0.7"/><ellipse cx="250" cy="66" rx="12" ry="5" fill="#b8c0cf" opacity="0.7"/>
-<path d="M30 112 Q150 18 305 6" stroke="#ff8a5c" stroke-width="5" fill="none" stroke-linecap="round"/>
-<path d="M228 32 l14 3 -14 3 z" fill="#ff8a5c"/><circle cx="235" cy="33" r="2" fill="#ff8a5c"/>
+<path d="M30 112 Q150 30 305 20" stroke="#ff8a5c" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path d="M228 44 l14 3 -14 3 z" fill="#ff8a5c"/><circle cx="235" cy="45" r="2" fill="#ff8a5c"/>
 <g fill="#1c2739"><rect x="0" y="88" width="34" height="30"/><rect x="40" y="72" width="26" height="46"/><rect x="72" y="92" width="30" height="26"/>
 <rect x="108" y="80" width="22" height="38"/><rect x="136" y="96" width="28" height="22"/><rect x="170" y="86" width="26" height="32"/>
 <rect x="200" y="94" width="30" height="24"/><rect x="236" y="88" width="24" height="30"/><rect x="266" y="98" width="30" height="20"/><rect x="300" y="90" width="20" height="28"/></g>
@@ -269,13 +269,13 @@ const SCENES = {
 <rect x="96" y="104" width="10" height="10" transform="rotate(45 101 109)"/><rect x="200" y="8" width="8" height="8" transform="rotate(45 204 12)"/></g></g>
 <path d="M150 0 L160 52 L145 58 L138 0 Z" fill="#1e3a8a"/><path d="M170 0 L160 52 L175 58 L182 0 Z" fill="#16294d"/>
 <defs><radialGradient id="medal-gold" cx="0.4" cy="0.35" r="0.75"><stop offset="0" stop-color="#fef08a"/><stop offset="0.6" stop-color="#f59e0b"/><stop offset="1" stop-color="#b45309"/></radialGradient></defs>
-<circle cx="160" cy="82" r="36" fill="url(#medal-gold)"/><circle cx="160" cy="82" r="28" fill="none" stroke="#92400e" stroke-width="2"/>
-<polygon points="${starPts(160, 82, 18, 7.5)}" fill="#b45309"/>
-<g><ellipse cx="126" cy="110" rx="7" ry="3.5" transform="rotate(-40 126 110)" fill="#fef3c7"/><ellipse cx="118" cy="122" rx="7" ry="3.5" transform="rotate(-15 118 122)" fill="#1e3a8a"/>
-<ellipse cx="126" cy="132" rx="7" ry="3.5" transform="rotate(10 126 132)" fill="#fef3c7"/><ellipse cx="142" cy="138" rx="7" ry="3.5" transform="rotate(35 142 138)" fill="#1e3a8a"/>
-<ellipse cx="194" cy="110" rx="7" ry="3.5" transform="rotate(40 194 110)" fill="#fef3c7"/><ellipse cx="202" cy="122" rx="7" ry="3.5" transform="rotate(15 202 122)" fill="#1e3a8a"/>
-<ellipse cx="194" cy="132" rx="7" ry="3.5" transform="rotate(-10 194 132)" fill="#fef3c7"/><ellipse cx="178" cy="138" rx="7" ry="3.5" transform="rotate(-35 178 138)" fill="#1e3a8a"/></g>
-<path d="M118 104 Q100 128 140 142 M202 104 Q220 128 180 142" stroke="#1e3a8a" stroke-width="2" fill="none"/>
+<circle cx="160" cy="75" r="30" fill="url(#medal-gold)"/><circle cx="160" cy="75" r="23" fill="none" stroke="#92400e" stroke-width="2"/>
+<polygon points="${starPts(160, 75, 15, 6.2)}" fill="#b45309"/>
+<g><ellipse cx="126" cy="98" rx="7" ry="3.5" transform="rotate(-40 126 98)" fill="#fef3c7"/><ellipse cx="118" cy="110" rx="7" ry="3.5" transform="rotate(-15 118 110)" fill="#1e3a8a"/>
+<ellipse cx="126" cy="120" rx="7" ry="3.5" transform="rotate(10 126 120)" fill="#fef3c7"/><ellipse cx="142" cy="126" rx="7" ry="3.5" transform="rotate(35 142 126)" fill="#1e3a8a"/>
+<ellipse cx="194" cy="98" rx="7" ry="3.5" transform="rotate(40 194 98)" fill="#fef3c7"/><ellipse cx="202" cy="110" rx="7" ry="3.5" transform="rotate(15 202 110)" fill="#1e3a8a"/>
+<ellipse cx="194" cy="120" rx="7" ry="3.5" transform="rotate(-10 194 120)" fill="#fef3c7"/><ellipse cx="178" cy="126" rx="7" ry="3.5" transform="rotate(-35 178 126)" fill="#1e3a8a"/></g>
+<path d="M118 92 Q100 116 140 130 M202 92 Q220 116 180 130" stroke="#1e3a8a" stroke-width="2" fill="none"/>
 </svg>`; },
   parliament(w, h) { return svgOpen(w, h) + `
 <defs><linearGradient id="parl-stone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c65a33"/><stop offset="1" stop-color="#9c3f22"/></linearGradient></defs>
@@ -316,8 +316,8 @@ const SCENES = {
 <path d="M0 88 L55 52 L110 84 L170 48 L230 82 L285 56 L320 80 L320 110 L0 110 Z" fill="#5b6b7f"/>
 <g fill="#fff"><path d="M47 60 L55 52 L63 60 L59 62 L55 58 L51 62 Z"/><path d="M162 56 L170 48 L178 56 L174 58 L170 54 L166 58 Z"/>
 <path d="M277 64 L285 56 L293 64 L289 66 L285 62 L281 66 Z"/></g>
-<rect x="0" y="98" width="320" height="14" fill="#22b8cf"/>
-<path d="M0 98 L60 98 L40 112 L0 112 Z" fill="#67e8f9"/><path d="M180 98 L260 98 L240 112 L200 112 Z" fill="#0e7490"/>
+<path d="M0 100 Q80 94 160 100 T320 98 L320 112 L0 112 Z" fill="#0284c7"/>
+<path d="M0 104 Q80 98 160 104 T320 102" stroke="#bae6fd" stroke-width="2" fill="none"/>
 <path d="M0 110 L120 110 L150 150 L0 150 Z" fill="#8a7d5a"/><path d="M200 110 L320 110 L320 150 L230 150 Z" fill="#6b7c4f"/>
 <path d="M120 112 Q160 120 150 132 Q140 142 170 150 L230 150 Q200 140 210 130 Q220 120 190 112 Z" fill="#0284c7"/>
 <path d="M120 112 Q160 120 150 132 Q140 142 170 150" stroke="#e0f2fe" stroke-width="2" fill="none"/>
@@ -325,14 +325,14 @@ const SCENES = {
 <g fill="#fff"><path d="M168 138 L176 132 L184 138 L176 142 Z"/><path d="M196 124 L202 119 L208 124 L202 127 Z"/><path d="M140 126 L146 121 L152 126 L146 129 Z"/></g>
 </svg>`; },
   court(w, h) { return svgOpen(w, h) + `
-<defs><linearGradient id="court-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b7a9e"/><stop offset="1" stop-color="#9db4c8"/></linearGradient></defs>
+<defs><linearGradient id="court-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b5878"/><stop offset="1" stop-color="#7d9bb8"/></linearGradient></defs>
 <rect width="320" height="150" fill="url(#court-sky)"/>
 <g fill="#dbe7f0" opacity="0.8"><ellipse cx="60" cy="30" rx="26" ry="8"/><ellipse cx="250" cy="24" rx="30" ry="9"/><ellipse cx="200" cy="55" rx="20" ry="6"/></g>
 <rect y="122" width="320" height="28" fill="#f6ead0"/>
 <g fill="#e8dcc0"><rect x="48" y="88" width="70" height="34"/><rect x="202" y="88" width="70" height="34"/></g>
-<g fill="#e8dcc0"><path d="M48 88 L83 72 L118 88 Z"/><path d="M202 88 L237 72 L272 88 Z"/></g>
-<g fill="#f3ead6"><rect x="118" y="86" width="84" height="36"/><path d="M118 86 L160 66 L202 86 Z"/><rect x="140" y="52" width="40" height="16"/></g>
-<path d="M138 52 A22 20 0 0 1 182 52 Z" fill="#fbf6e8" stroke="#cbb98a" stroke-width="1"/>
+<g fill="#1e3a8a"><path d="M48 88 L83 72 L118 88 Z"/><path d="M202 88 L237 72 L272 88 Z"/></g>
+<g fill="#f3ead6"><rect x="118" y="86" width="84" height="36"/><path d="M118 86 L160 66 L202 86 Z" fill="#1e3a8a"/><rect x="140" y="52" width="40" height="16"/></g>
+<path d="M138 52 A22 20 0 0 1 182 52 Z" fill="#1e3a8a" stroke="#0f2450" stroke-width="1"/>
 <rect x="158" y="28" width="4" height="6" fill="#5b4a2a"/><circle cx="160" cy="26" r="2.5" fill="#5b4a2a"/>
 <g fill="#fbf6e8"><rect x="56" y="92" width="4" height="30"/><rect x="70" y="92" width="4" height="30"/><rect x="84" y="92" width="4" height="30"/>
 <rect x="98" y="92" width="4" height="30"/><rect x="210" y="92" width="4" height="30"/><rect x="224" y="92" width="4" height="30"/>
@@ -375,14 +375,15 @@ const SCENES = {
 <g fill="#f3ead6"><rect x="24" y="86" width="104" height="36"/><path d="M62 86 A16 14 0 0 1 94 86 Z"/><rect x="66" y="74" width="24" height="12"/>
 <path d="M24 86 L76 70 L128 86 Z"/></g>
 <g fill="#e8dcc0"><rect x="34" y="92" width="4" height="30"/><rect x="48" y="92" width="4" height="30"/><rect x="62" y="92" width="4" height="30"/><rect x="90" y="92" width="4" height="30"/><rect x="104" y="92" width="4" height="30"/><rect x="116" y="92" width="4" height="30"/></g>
-<path d="M185 22 L232 38 L232 78 Q232 108 185 122 Q138 108 138 78 L138 38 Z" fill="#0f2a4a" stroke="#d4a437" stroke-width="3"/>
-<path d="M185 32 L222 44 L222 76 Q222 100 185 112 Q148 100 148 76 L148 44 Z" fill="#16365f"/>
-<g stroke="#fde68a" stroke-width="3" stroke-linecap="round"><line x1="160" y1="52" x2="172" y2="58"/><line x1="160" y1="62" x2="172" y2="68"/><line x1="200" y1="92" x2="212" y2="98"/><line x1="200" y1="82" x2="212" y2="88"/></g>
+<text x="180" y="50" font-family="Liberation Serif" font-size="20" font-weight="bold" fill="#fde68a" text-anchor="middle">$1.5T</text>
+<g><rect x="140" y="76" width="80" height="20" rx="3" fill="#334155"/><rect x="160" y="62" width="36" height="14" fill="#1f2937"/>
+<line x1="196" y1="69" x2="238" y2="63" stroke="#0f172a" stroke-width="5" stroke-linecap="round"/>
+<rect x="136" y="94" width="88" height="12" rx="6" fill="#0f172a"/>
+<circle cx="148" cy="100" r="4" fill="#94a3b8"/><circle cx="168" cy="100" r="4" fill="#94a3b8"/><circle cx="188" cy="100" r="4" fill="#94a3b8"/><circle cx="208" cy="100" r="4" fill="#94a3b8"/></g>
 <g transform="rotate(-4 268 110)"><rect x="242" y="72" width="54" height="66" fill="#b91c1c"/></g>
 <g transform="rotate(4 272 112)"><rect x="248" y="78" width="52" height="64" fill="#f6ead0" stroke="#999"/>
 <rect x="253" y="84" width="42" height="4" fill="#999" opacity="0.5"/><rect x="253" y="92" width="42" height="4" fill="#999" opacity="0.5"/>
 <rect x="253" y="100" width="30" height="4" fill="#999" opacity="0.5"/></g>
-<text x="185" y="144" font-family="Liberation Serif" font-size="20" font-weight="bold" fill="#fde68a" text-anchor="middle">$1.5T</text>
 </svg>`; },
   pact(w, h) { return svgOpen(w, h) + `
 <defs><linearGradient id="pact-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7ead0"/><stop offset="1" stop-color="#f3d9a4"/></linearGradient></defs>
