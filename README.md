@@ -63,8 +63,8 @@ costs no visible fidelity here.
 
 Determinism: no network, no clock, no randomness, fixed zlib level 9.
 Two renders from a clean state are byte-identical — both sha256
-`e8d0ff818f2f3a49598cac7eb6775bb1c8336e1c5726890ab903ad4b5dbc5394`
-(393,980 bytes, 1024×1024, under the 1 MiB cap). `entry.png` is
+`eb006951f1a0e885db3481ebbde11ff41d02e8838d73dddba055be7a9c0530b4`
+(396,380 bytes, 1024×1024, under the 1 MiB cap). `entry.png` is
 pre-rendered and committed; `main.ts` only validates it (PNG signature,
 1 MiB cap, IHDR dimensions ≤ 1024, IEND trailer) and copies it to the
 output directory.
@@ -93,15 +93,25 @@ text antialiasing, not in content or layout:
   script sets the same two options, so the canonical render is likewise
   a native 1024 render — this entry renders the same way rather than
   supersampling, which keeps it closest to the reference.
-- **10 brief headlines are shortened against the previous revision.**
-  Same 35 stories, but the briefs drop some numbers/qualifiers (e.g.
-  Sensex/Nifty levels, gold/palladium/silver percentages, the
-  "UPDATE: matches 2 Dec" suffix on the football brief). No story was
-  added, dropped, or contradicted; the story set is 1:1.
-- **Map pins** are small by design; at the 300 px judging view Europe's
-  pins stay distinct dots (checked), and the briefs become texture, as
-  on any broadsheet. The empty paper band at the bottom is in the
-  author's layout itself, not a rendering artefact.
+- **Brief headlines restored to the previous revision's full text
+  (v3-fix).** The layout author's draft had shortened 10 of the 22
+  briefs, dropping numbers and qualifiers; all 10 are restored verbatim
+  from the previous revision (Sensex 83,228 / Nifty 25,556 with
+  percentages, gold +2.7% / palladium +9.1% / silver +7.7%, "5,000-year-old"
+  and "teeth", "fourth indigenous", and the three "UPDATE: … 2 Dec"
+  suffixes). Two restored lines (#14, #17) are set at 6.4 px instead of
+  6.8 px so they fit their columns; the rest fit at 6.8 px. The story set
+  is 1:1 — no story added, dropped, or contradicted.
+- **Map pins** were re-spaced in the v3-fix: all pins are now r=3.5 px
+  (was r=4.5), the Europe cluster (Oslo/Kyiv/Geneva) and the US cluster
+  (Washington ×2 / California) were spread so the closest pair of pin
+  centres is 10.8 px apart (pin diameter 7 px), and at the 300 px
+  judging view the clusters read as separate dots (checked on the
+  300 px downscale). Story 3 is GLOBAL, so it has no pin on land: it is
+  shown as a "3 · GLOBAL" globe legend in the panel's empty corner.
+  Papua island and the Arabian peninsula were drawn into the map
+  silhouette so pins 6 and 11 sit on land. The empty paper band at the
+  bottom is in the author's layout itself, not a rendering artefact.
 
 ## Build
 

@@ -248,7 +248,7 @@
     <text x="825" y="576" class="small-meta">13 · GENEVA · CLIMATE</text>
     <text x="825" y="593" class="small-title"><tspan x="825">Supersized El Niño</tspan><tspan x="825" dy="11">to persist into 2027</tspan></text>
     <text x="825" y="619" class="small-copy"><tspan x="825">WMO: strongest El Niño since 1950</tspan><tspan x="825" dy="8.5">will last into 2027, putting 49 million</tspan><tspan x="825" dy="8.5">more at risk of acute food insecurity.</tspan></text>
-    <text x="825" y="654" class="source">Source: Reuters via WNCW · WMO</text>
+    <text x="825" y="654" class="source">Source: Reuters via WNCY · WMO</text>
     <rect x="952" y="643" width="49" height="11" rx="2" class="confirmed"/><text x="976.5" y="651" class="sans" font-size="5.1" font-weight="700" fill="#fff" text-anchor="middle">CONFIRMED</text>
   </g>
 
@@ -265,21 +265,30 @@
     <path d="M180 744 L190 745 L198 751 L197 758 L188 759 L182 754Z"/>
     <path d="M198 769 L207 767 L215 772 L212 779 L204 780 L199 776Z"/>
     <path d="M96 727 L100 723 L104 726 L102 731Z"/>
+    <path d="M202 747 L210 743 L219 746 L221 751 L214 756 L206 755 L201 751Z"/>
+    <path d="M147 736 L160 733 L164 740 L160 750 L154 754 L149 747Z"/>
   </g>
   <g font-family="Arial, Helvetica, sans-serif" font-size="4.3" font-weight="700" text-anchor="middle">
-    <g><circle cx="209" cy="721" r="4.5" fill="#b42f30"/><text x="209" y="722.6" fill="#fff">1</text></g>
-    <g><circle cx="131" cy="712" r="4.5" fill="#b42f30"/><text x="131" y="713.6" fill="#fff">2</text></g>
-    <g><circle cx="119" cy="745" r="4.5" fill="#b42f30"/><text x="119" y="746.6" fill="#fff">3</text></g>
-    <g><circle cx="132" cy="706" r="4.5" fill="#b42f30"/><text x="132" y="707.6" fill="#fff">4</text></g>
-    <g><circle cx="170" cy="735" r="4.5" fill="#b42f30"/><text x="170" y="736.6" fill="#fff">5</text></g>
-    <g><circle cx="211" cy="754" r="4.5" fill="#b42f30"/><text x="211" y="755.6" fill="#fff">6</text></g>
-    <g><circle cx="177" cy="730" r="4.5" fill="#b42f30"/><text x="177" y="731.6" fill="#fff">7</text></g>
-    <g><circle cx="62" cy="731" r="4.5" fill="#b42f30"/><text x="62" y="732.6" fill="#fff">8</text></g>
-    <g><circle cx="55" cy="738" r="4.5" fill="#b42f30"/><text x="55" y="739.6" fill="#fff">9</text></g>
-    <g><circle cx="67" cy="735" r="4.5" fill="#b42f30"/><text x="67" y="736.6" fill="#fff">10</text></g>
-    <g><circle cx="153" cy="745" r="4.5" fill="#b42f30"/><text x="153" y="746.6" fill="#fff">11</text></g>
-    <g><circle cx="139" cy="757" r="4.5" fill="#b42f30"/><text x="139" y="758.6" fill="#fff">12</text></g>
-    <g><circle cx="129" cy="716" r="4.5" fill="#b42f30"/><text x="129" y="717.6" fill="#fff">13</text></g>
+    <g><circle cx="208" cy="716" r="3.5" fill="#b42f30"/><text x="208" y="717.6" fill="#fff">1</text></g>
+    <g><circle cx="138" cy="711" r="3.5" fill="#b42f30"/><text x="138" y="712.6" fill="#fff">2</text></g>
+    <g><circle cx="127" cy="707" r="3.5" fill="#b42f30"/><text x="127" y="708.6" fill="#fff">4</text></g>
+    <g><circle cx="170" cy="733" r="3.5" fill="#b42f30"/><text x="170" y="734.6" fill="#fff">5</text></g>
+    <g><circle cx="211" cy="750" r="3.5" fill="#b42f30"/><text x="211" y="751.6" fill="#fff">6</text></g>
+    <g><circle cx="179" cy="727" r="3.5" fill="#b42f30"/><text x="179" y="728.6" fill="#fff">7</text></g>
+    <g><circle cx="60" cy="728" r="3.5" fill="#b42f30"/><text x="60" y="729.6" fill="#fff">8</text></g>
+    <g><circle cx="55" cy="738" r="3.5" fill="#b42f30"/><text x="55" y="739.6" fill="#fff">9</text></g>
+    <g><circle cx="70" cy="736" r="3.5" fill="#b42f30"/><text x="70" y="737.6" fill="#fff">10</text></g>
+    <g><circle cx="155" cy="745" r="3.5" fill="#b42f30"/><text x="155" y="746.6" fill="#fff">11</text></g>
+    <g><circle cx="139" cy="757" r="3.5" fill="#b42f30"/><text x="139" y="758.6" fill="#fff">12</text></g>
+    <g><circle cx="128" cy="718" r="3.5" fill="#b42f30"/><text x="128" y="719.6" fill="#fff">13</text></g>
+  </g>
+  <!-- Story 3 is GLOBAL (world climate) — no single location, so it is
+       shown as a globe legend instead of a pin on land. -->
+  <g>
+    <text x="215" y="791" font-family="Arial, Helvetica, sans-serif" font-size="5.5" font-weight="700" fill="#b42f30" text-anchor="end">3 · GLOBAL</text>
+    <circle cx="223" cy="789" r="5" fill="#fffdf6" stroke="#b42f30" stroke-width="1"/>
+    <ellipse cx="223" cy="789" rx="2" ry="5" fill="none" stroke="#b42f30" stroke-width=".6"/>
+    <line x1="218" y1="789" x2="228" y2="789" stroke="#b42f30" stroke-width=".6"/>
   </g>
 
   <rect x="246" y="671" width="768" height="134" class="paper-card"/>
@@ -290,30 +299,30 @@
   <line x1="752" y1="696" x2="752" y2="797" class="rule"/>
 
   <g class="brief">
-    <text x="254" y="704"><tspan class="brief-num">14</tspan><tspan class="brief-tag"> R </tspan><tspan>Rubio warns Ukraine war could spread; Poland urges missile strikes</tspan></text>
+    <text x="254" y="704" style="font-size: 6.4px"><tspan class="brief-num">14</tspan><tspan class="brief-tag"> R </tspan><tspan>Rubio warns Ukraine war could spread; Poland urges downing Russian missiles</tspan></text>
     <text x="254" y="716"><tspan class="brief-num">15</tspan><tspan class="brief-tag"> R </tspan><tspan>Spain's Feijóo opens coalition talks with Vox after right-wing win</tspan></text>
     <text x="254" y="728"><tspan class="brief-num">16</tspan><tspan class="brief-tag"> R </tspan><tspan>Siberian cold sweeps Balkans; temperatures plunge to −20°C</tspan></text>
-    <text x="254" y="740"><tspan class="brief-num">17</tspan><tspan class="brief-tag"> R </tspan><tspan>Newcastle 2–1 Man Utd; Arsenal draw 1–1 at Brentford</tspan></text>
+    <text x="254" y="740" style="font-size: 6.4px"><tspan class="brief-num">17</tspan><tspan class="brief-tag"> R </tspan><tspan>Newcastle 2–1 Man Utd; Arsenal 1–1 at Brentford — UPDATE: matches 2 Dec</tspan></text>
     <text x="254" y="752"><tspan class="brief-num">18</tspan><tspan class="brief-tag"> R </tspan><tspan>US Supreme Court divided over bans on AR-15-style rifles</tspan></text>
     <text x="254" y="764"><tspan class="brief-num">19</tspan><tspan class="brief-tag"> R </tspan><tspan>MP Rashid vote row: correction slip turns 'No' into 'Aye'</tspan></text>
-    <text x="254" y="776"><tspan class="brief-num">20</tspan><tspan class="brief-tag"> R </tspan><tspan>Sensex and Nifty dip ahead of the RBI decision</tspan></text>
-    <text x="254" y="788"><tspan class="brief-num">21</tspan><tspan class="brief-tag"> R </tspan><tspan>Yen breaks ¥160 to dollar; China tests new space weapon</tspan></text>
+    <text x="254" y="776"><tspan class="brief-num">20</tspan><tspan class="brief-tag"> R </tspan><tspan>Sensex 83,228 (−0.48%), Nifty 25,556 (−0.44%) dip ahead of RBI decision</tspan></text>
+    <text x="254" y="788"><tspan class="brief-num">21</tspan><tspan class="brief-tag"> R </tspan><tspan>Yen breaks ¥160 to the dollar; China tests new space weapon</tspan></text>
 
-    <text x="506" y="704"><tspan class="brief-num">22</tspan><tspan class="brief-tag"> R </tspan><tspan>Harappan child burial reveals clues to early childhood life</tspan></text>
-    <text x="506" y="716"><tspan class="brief-num">23</tspan><tspan class="brief-tag"> R </tspan><tspan>India's 700 MW reactor reaches first criticality</tspan></text>
+    <text x="506" y="704"><tspan class="brief-num">22</tspan><tspan class="brief-tag"> R </tspan><tspan>5,000-year-old Harappan child burial: teeth reveal early childhood life</tspan></text>
+    <text x="506" y="716"><tspan class="brief-num">23</tspan><tspan class="brief-tag"> R </tspan><tspan>India's fourth indigenous 700 MW nuclear reactor reaches first criticality</tspan></text>
     <text x="506" y="728"><tspan class="brief-num">24</tspan><tspan class="brief-tag"> R </tspan><tspan>Sony builds tech to trace original music inside AI songs</tspan></text>
-    <text x="506" y="740"><tspan class="brief-num">25</tspan><tspan class="brief-tag"> R </tspan><tspan>Dollar and yields climb; US 10-year 5.076%, S&amp;P at 7,401</tspan></text>
+    <text x="506" y="740"><tspan class="brief-num">25</tspan><tspan class="brief-tag"> R </tspan><tspan>Dollar and yields climb; US 10-year at 5.076%, S&amp;P 500 at 7,401</tspan></text>
     <text x="506" y="752"><tspan class="brief-num">26</tspan><tspan class="brief-tag"> R </tspan><tspan>Nvidia chief Huang faces lawmakers over chips reaching China</tspan></text>
-    <text x="506" y="764"><tspan class="brief-num">27</tspan><tspan class="brief-tag"> R </tspan><tspan>UAE quits Sudan Quad; Rubio urges truce</tspan></text>
+    <text x="506" y="764"><tspan class="brief-num">27</tspan><tspan class="brief-tag"> R </tspan><tspan>UAE quits Sudan Quad; Rubio urges truce — UPDATE: UAE exit 2 Dec</tspan></text>
     <text x="506" y="776"><tspan class="brief-num">28</tspan><tspan class="brief-tag"> R </tspan><tspan>Houthi missile debris injures four in Riyadh</tspan></text>
 
     <text x="758" y="704"><tspan class="brief-num">29</tspan><tspan class="brief-tag"> R </tspan><tspan>LNG carrier hit in Hormuz; IRGC claims three tankers hit mines</tspan></text>
     <text x="758" y="716"><tspan class="brief-num">30</tspan><tspan class="brief-tag"> R </tspan><tspan>Israel dismantles six settler outposts after church arson</tspan></text>
-    <text x="758" y="728"><tspan class="brief-num">31</tspan><tspan class="brief-tag"> R </tspan><tspan>UN warns of famine in Somalia and Sudan</tspan></text>
+    <text x="758" y="728"><tspan class="brief-num">31</tspan><tspan class="brief-tag"> R </tspan><tspan>UN warns famine in Somalia, Sudan — UPDATE: 2 Dec</tspan></text>
     <text x="758" y="740"><tspan class="brief-num">32</tspan><tspan class="brief-tag"> R </tspan><tspan>S. Africa probes funeral fraud after 122 bodies found in Cape Town</tspan></text>
     <text x="758" y="752"><tspan class="brief-num">33</tspan><tspan class="brief-tag"> R </tspan><tspan>W. Sahara risks escalation as UN observers leave after 35 years</tspan></text>
     <text x="758" y="764"><tspan class="brief-num">34</tspan><tspan class="brief-tag"> R </tspan><tspan>Oxford names 'slopaganda' Word of the Year 2026</tspan></text>
-    <text x="758" y="776"><tspan class="brief-num">35</tspan><tspan class="brief-tag"> R </tspan><tspan>Gold, palladium and silver rise; Nvidia falls 3.2%</tspan></text>
+    <text x="758" y="776"><tspan class="brief-num">35</tspan><tspan class="brief-tag"> R </tspan><tspan>Gold +2.7%, palladium +9.1%, silver +7.7%; Nvidia −3.2%</tspan></text>
   </g>
 
   <rect x="10" y="812" width="1004" height="49" rx="2" fill="#f5e9e5" stroke="#e2c8bf" stroke-width=".6"/>
