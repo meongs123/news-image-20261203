@@ -33,20 +33,32 @@ record at +2.05°C above pre-industrial.
 
 ## How the picture was built
 
-Vector broadsheet, drawn from data. `tools/render.mjs` is a single-file
-monolith (data + template + art + render): it checks the data
-(region-parity throw, split 3/10/22, every story sourced), builds
-`out/page.html`, and screenshots it headless at 1024×1024, scale factor 1.
-`entry.png` is pre-rendered and committed; `main.ts` only validates it
-(PNG signature, 1 MiB cap, IHDR dimensions ≤ 1024, IEND trailer) and copies
-it to the output directory. No network at render time; the edition date is
-fixed, so two runs produce byte-identical output — both sha256 hashes are
-recorded in the fix commit message for this revision.
+Vector broadsheet, drawn from data. `tools/render-svg.mjs` (branch
+`svg-resvg`) is the current renderer: it imports the data from
+`tools/data.mjs` (extracted verbatim from `tools/render.mjs` — same
+stories, KPI, DATE CHECK, tiers, scenes), emits one standalone SVG
+(`out/page.svg`, 1024×1024, hand-computed layout, manual line wrapping
+measured with resvg itself), rasterises it with `@resvg/resvg-js` at
+2800px, and box-downscales to `entry.png` 1024×1024. Serif is the bundled
+Liberation Serif, body is the bundled DejaVu Sans, italic source lines
+are Liberation Sans Italic — see `tools/fonts/FONTS-LICENSE.md` (the
+trial render fell back to sans because Georgia is absent on Linux; the
+bundled fonts fix that). `entry.png` is pre-rendered and committed;
+`main.ts` only validates it (PNG signature, 1 MiB cap, IHDR dimensions
+≤ 1024, IEND trailer) and copies it to the output directory. No network
+at render time; the edition date is fixed, so two runs produce
+byte-identical output — both sha256 hashes are recorded in the fix
+commit message for this revision.
+
+The old Chromium pipeline is kept untouched in `tools/render.mjs` (it
+builds `out/page.html` and screenshots it headless at 1024×1024, scale
+factor 1); the d6e49ec entry it produced is the visual reference the SVG
+build was matched against.
 
 ## Build
 
 ```sh
-node tools/render.mjs   # renders entry.png (needs a headless Chromium/Edge)
+node tools/render-svg.mjs   # renders entry.png (needs tools/node_modules; see tools/package.json)
 ```
 
 ## Sources
