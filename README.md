@@ -18,56 +18,95 @@ record at +2.05°C above pre-industrial.
   budget, Gulf defence pact, Kenya oil, El Niño)
 - **22 one-line briefs** — the rest of the day
 - **Region split:** Europe 6 · Asia-Pacific 10 · Americas 6 · Middle East 4 ·
-  Africa 5 · Global 4 (= 35, checked by a region-parity gate in the renderer)
+  Africa 5 · Global 4 (= 35, stated in the page footer and counted from the
+  layout SVG before rendering)
 - **Key numbers strip:** at least 25 killed in Ukraine · +2.05°C November heat ·
-  5,366 Nepal flood dead · $1.5 trillion US military budget ask · 20,000 bpd Kenya oil
+  5,366 Nepal flood dead · $1.5 trillion US military budget ask · 20,000 bpd Kenya oil ·
+  49M more at risk from El Niño (the 6th KPI)
+- **A location map** ("THE DAY ON THE MAP") with pins 1–13, one per picture story
 - **DATE CHECK footer:** items deliberately left out (Buffett died 1 Dec, not
   3 Dec; MLB lockout began 2 Dec; Gukesh chess score disputed; two stories
   dropped as unverified/weakly sourced) plus items not yet happened (RBI
-  decision 4 Dec, Gambia election 5 Dec, Nobel ceremony 10 Dec).
+  decision 4 Dec, Gambia election 5 Dec, Nobel ceremony 10 Dec)
 - **Proof tags (tier) on every story:** O = OFFICIAL, C = CONFIRMED
   (Reuters/AP/wire), R = REPORTED (single-outlet report), L = CLAIM
-  (unverified). This page: 2 CONFIRMED (November heat, El Niño), 33
-  REPORTED, 0 OFFICIAL, 0 CLAIM — tiers are set from source strength in
-  `research.md` and default to REPORTED when in doubt; nothing is inflated.
-- **DATE RE-AUDITED** label under the masthead: every date on the page was
-  re-checked against the research notes before this revision.
-- **13 flat SVG scenes**, one per picture story — no photos, no likeness of
-  real people, no external assets.
+  (unverified). This page: 2 CONFIRMED, 33 REPORTED — stated in the footer.
+- **13 full illustrations**, one per picture story — detailed scene art
+  (Beijing gate, Kyiv skyline, climate thermometer, Nobel medal, Delhi
+  parliament, Papua highlands, Kathmandu valley, Capitol, California storm,
+  Pentagon shield, Gulf handshake, Turkana pumpjack, Geneva globe), not
+  flat geometric shapes.
 
 ## How the picture was built
 
-Vector broadsheet, drawn from data. `tools/render-svg.mjs` (branch
-`svg-resvg`) is the current renderer: it imports the data from
-`tools/data.mjs` (extracted verbatim from `tools/render.mjs` — same
-stories, KPI, DATE CHECK, tiers, scenes), emits one standalone SVG
-(`out/page.svg`, 1024×1024, hand-computed layout, manual line wrapping
-measured with resvg itself), rasterises it with `@resvg/resvg-js` at
-2800px, and box-downscales to `entry.png` 1024×1024. Serif is the bundled
-Liberation Serif, body is the bundled DejaVu Sans, italic source lines
-are Liberation Sans Italic — see `tools/fonts/FONTS-LICENSE.md` (the
-trial render fell back to sans because Georgia is absent on Linux; the
-bundled fonts fix that). Sharpness is equivalent to the Chromium
-original, not better: Sobel gradient means measured on the trial build
-were masthead +3%, briefs −0,9%, footer +2,2% versus Chromium, and at
-300 px (the judging view) Chromium scored 65,70 vs resvg 64,51 — i.e.
-Chromium slightly sharper. The trial's earlier "resvg is sharper" claim
-is retracted; the two renders are a tie at judging size. `entry.png` is pre-rendered and committed;
-`main.ts` only validates it (PNG signature, 1 MiB cap, IHDR dimensions
-≤ 1024, IEND trailer) and copies it to the output directory. No network
-at render time; the edition date is fixed, so two runs produce
-byte-identical output — both sha256 hashes are recorded in the fix
-commit message for this revision.
+This revision adopts the author's own finished layout instead of redrawing
+it. The layout file `page/world-in-one-page-layout.svg` (1024×1024) and
+the 13 illustrations in `assets/illustrations/` are the author's own
+artwork, supplied explicitly for this entry. They are used as committed
+assets — the SVG is not pasted into `main.ts`, and no file from the
+author's working package (render script, package files, draft uploads)
+was copied into this repo.
 
-The old Chromium pipeline is kept untouched in `tools/render.mjs` (it
-builds `out/page.html` and screenshots it headless at 1024×1024, scale
-factor 1); the d6e49ec entry it produced is the visual reference the SVG
-build was matched against.
+`tools/render-user-svg.mjs` rasterises the layout with the repo's own
+toolchain only: `@resvg/resvg-js` 2.6.2 from `tools/node_modules`
+(already vendored), fonts bundled in `tools/fonts`, `loadSystemFonts:
+false`, fonts pinned by explicit file list. The SVG's `<image>` hrefs are
+relative (`assets/illustrations/…`), so the renderer is pointed at the
+repo root as `resourcesDir` and the SVG lives in `page/`.
+
+Illustrations were downsampled to ~2× their displayed size (heroes
+330 px wide → 660 px; cards 195 px wide → 390 px) with Lanczos, from
+18,063,241 bytes to 818,404 bytes total (4.5%). A control render from
+the full-resolution originals is pixel-identical to the committed
+render at this output size (mean abs diff 0.000), so the downsampling
+costs no visible fidelity here.
+
+Determinism: no network, no clock, no randomness, fixed zlib level 9.
+Two renders from a clean state are byte-identical — both sha256
+`e8d0ff818f2f3a49598cac7eb6775bb1c8336e1c5726890ab903ad4b5dbc5394`
+(393,980 bytes, 1024×1024, under the 1 MiB cap). `entry.png` is
+pre-rendered and committed; `main.ts` only validates it (PNG signature,
+1 MiB cap, IHDR dimensions ≤ 1024, IEND trailer) and copies it to the
+output directory.
+
+## Known differences from the author's canonical render
+
+The author's reference render and this entry were compared pixel by
+pixel (mean abs diff 8.536, 22.50% of pixels differ, 12.37% by more
+than 10 levels). Visually the pages are near-identical — same layout,
+same illustrations, same text — and the difference is concentrated in
+text antialiasing, not in content or layout:
+
+- **Serif font substitution (the main cause).** The layout asks for
+  Georgia, a commercial font absent from this system. The closest
+  bundled serif is Liberation Serif, which is narrower with a smaller
+  x-height, so the masthead date and the 13 serif headlines render a
+  little narrower and lighter. No Georgia-metric font is bundled, and
+  none was downloaded. Sans text uses Liberation Sans, which is
+  metric-compatible with the layout's Arial, so sans lines keep their
+  intended widths (the all-sans footer differs by only 0.636 mean abs).
+- **Illustrations: no difference.** The downsampled assets render
+  pixel-identically to the full-resolution originals (see above).
+- **Renderer quirk, matched deliberately.** In resvg-js 2.6.2, setting
+  `resourcesDir` makes resvg ignore `fitTo` and render at the SVG's
+  intrinsic 1024×1024 (verified by probe). The author's own render
+  script sets the same two options, so the canonical render is likewise
+  a native 1024 render — this entry renders the same way rather than
+  supersampling, which keeps it closest to the reference.
+- **10 brief headlines are shortened against the previous revision.**
+  Same 35 stories, but the briefs drop some numbers/qualifiers (e.g.
+  Sensex/Nifty levels, gold/palladium/silver percentages, the
+  "UPDATE: matches 2 Dec" suffix on the football brief). No story was
+  added, dropped, or contradicted; the story set is 1:1.
+- **Map pins** are small by design; at the 300 px judging view Europe's
+  pins stay distinct dots (checked), and the briefs become texture, as
+  on any broadsheet. The empty paper band at the bottom is in the
+  author's layout itself, not a rendering artefact.
 
 ## Build
 
 ```sh
-node tools/render-svg.mjs   # renders entry.png (needs tools/node_modules; see tools/package.json)
+node tools/render-user-svg.mjs   # renders entry.png (needs tools/node_modules; see tools/package.json)
 ```
 
 ## Sources

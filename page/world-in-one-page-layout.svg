@@ -1,0 +1,329 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-labelledby="title desc">
+  <title id="title">The World in One Page — Thursday 3 December 2026</title>
+  <desc id="desc">A square newspaper-style world briefing with 13 illustrated stories, a location map, and 22 short headlines.</desc>
+  <defs>
+    <style><![CDATA[
+      .sans { font-family: Arial, Helvetica, sans-serif; fill: #1a2739; }
+      .serif { font-family: Georgia, "Times New Roman", serif; fill: #142238; }
+      .brand { font-family: Arial, Helvetica, sans-serif; fill: #e8c86e; font-size: 8px; font-weight: 700; letter-spacing: 1.8px; }
+      .date { font-family: Georgia, "Times New Roman", serif; fill: #fffdf6; font-size: 36px; font-weight: 700; letter-spacing: -.7px; }
+      .head-meta { font-family: Arial, Helvetica, sans-serif; fill: #f0d984; font-size: 7.4px; font-weight: 700; letter-spacing: .85px; }
+      .tick-label { font-family: Arial, Helvetica, sans-serif; fill: #e8c86e; font-size: 6.5px; font-weight: 700; letter-spacing: .85px; }
+      .tick-copy { font-family: Arial, Helvetica, sans-serif; fill: #fffdf7; font-size: 7.7px; }
+      .hero-meta { font-family: Arial, Helvetica, sans-serif; fill: #9d2f2a; font-size: 7.2px; font-weight: 700; letter-spacing: .5px; }
+      .hero-title { font-family: Georgia, "Times New Roman", serif; fill: #15243a; font-size: 13.1px; font-weight: 700; }
+      .hero-copy { font-family: Arial, Helvetica, sans-serif; fill: #364252; font-size: 8.4px; }
+      .small-meta { font-family: Arial, Helvetica, sans-serif; fill: #a12f2a; font-size: 6.1px; font-weight: 700; letter-spacing: .3px; }
+      .small-title { font-family: Georgia, "Times New Roman", serif; fill: #17263c; font-size: 10.3px; font-weight: 700; }
+      .small-copy { font-family: Arial, Helvetica, sans-serif; fill: #364252; font-size: 7px; }
+      .source { font-family: Arial, Helvetica, sans-serif; fill: #687386; font-size: 6.2px; font-style: italic; }
+      .brief { font-family: Arial, Helvetica, sans-serif; fill: #26364b; font-size: 6.8px; }
+      .panel-head { font-family: Arial, Helvetica, sans-serif; fill: #9d2f2a; font-size: 7px; font-weight: 700; letter-spacing: .65px; }
+      .footer { font-family: Arial, Helvetica, sans-serif; fill: #4b586b; font-size: 7.1px; }
+      .rule { stroke: #d6d1c7; stroke-width: .7; }
+      .paper-card { fill: #fffefa; stroke: #d0cbc1; stroke-width: .8; }
+      .reported { fill: #a96b14; }
+      .confirmed { fill: #14734e; }
+      .reported + text, .confirmed + text { fill: #fff; }
+      .brief-num { fill: #2055a3; font-weight: 700; }
+      .brief-tag { fill: #aa302b; font-weight: 700; }
+    ]]></style>
+    <clipPath id="hero-1"><rect x="10" y="111" width="330" height="82" rx="4"/></clipPath>
+    <clipPath id="hero-2"><rect x="347" y="111" width="330" height="82" rx="4"/></clipPath>
+    <clipPath id="hero-3"><rect x="684" y="111" width="330" height="82" rx="4"/></clipPath>
+    <clipPath id="small-4"><rect x="10" y="356" width="195" height="51" rx="3"/></clipPath>
+    <clipPath id="small-5"><rect x="212" y="356" width="195" height="51" rx="3"/></clipPath>
+    <clipPath id="small-6"><rect x="414" y="356" width="195" height="51" rx="3"/></clipPath>
+    <clipPath id="small-7"><rect x="616" y="356" width="195" height="51" rx="3"/></clipPath>
+    <clipPath id="small-8"><rect x="818" y="356" width="195" height="51" rx="3"/></clipPath>
+    <clipPath id="small-9"><rect x="10" y="513" width="195" height="51" rx="3"/></clipPath>
+    <clipPath id="small-10"><rect x="212" y="513" width="195" height="51" rx="3"/></clipPath>
+    <clipPath id="small-11"><rect x="414" y="513" width="195" height="51" rx="3"/></clipPath>
+    <clipPath id="small-12"><rect x="616" y="513" width="195" height="51" rx="3"/></clipPath>
+    <clipPath id="small-13"><rect x="818" y="513" width="195" height="51" rx="3"/></clipPath>
+  </defs>
+
+  <rect width="1024" height="1024" fill="#e8e5dd"/>
+  <rect x="6" y="6" width="1012" height="1012" fill="#f8f6ef" stroke="#c9c4b8" stroke-width="1"/>
+
+  <rect x="6" y="6" width="1012" height="94" fill="#071b38"/>
+  <text x="14" y="21" class="brand">THE WORLD IN ONE PAGE</text>
+  <text x="1010" y="18" class="sans head-meta" text-anchor="end">13 STORIES DRAWN · 22 BRIEFS</text>
+  <text x="1010" y="29" class="sans head-meta" text-anchor="end">35 STORIES TOTAL · 6 REGIONS · UTC</text>
+  <text x="14" y="56" class="date">Thursday 3 December 2026</text>
+  <line x1="14" y1="64" x2="1010" y2="64" stroke="#506079" stroke-width=".65"/>
+  <text x="14" y="78" class="sans" font-size="8" style="fill:#e4eaf2">Kim's first state visit to China · 25+ killed in Ukraine · November heat record: +2.05°C</text>
+
+  <rect x="6" y="100" width="1012" height="41" fill="#123458"/>
+  <g stroke="#52617a" stroke-width=".6">
+    <line x1="178" y1="105" x2="178" y2="137"/>
+    <line x1="345" y1="105" x2="345" y2="137"/>
+    <line x1="512" y1="105" x2="512" y2="137"/>
+    <line x1="679" y1="105" x2="679" y2="137"/>
+    <line x1="846" y1="105" x2="846" y2="137"/>
+  </g>
+  <g text-anchor="middle" class="sans">
+    <text x="96" y="110" font-size="6" font-weight="700" letter-spacing=".65" fill="#d8e0e9">UKRAINE STRIKES</text>
+    <text x="96" y="125" font-size="14" font-weight="700" fill="#f1d272">25+</text>
+    <text x="96" y="136" font-size="6" fill="#d8e0e9">KILLED</text>
+
+    <text x="262" y="110" font-size="6" font-weight="700" letter-spacing=".65" fill="#d8e0e9">NOVEMBER HEAT</text>
+    <text x="262" y="125" font-size="14" font-weight="700" fill="#f1d272">+2.05°C</text>
+    <text x="262" y="136" font-size="6" fill="#d8e0e9">ABOVE PRE-INDUSTRIAL</text>
+
+    <text x="429" y="110" font-size="6" font-weight="700" letter-spacing=".65" fill="#d8e0e9">NEPAL FLOODS</text>
+    <text x="429" y="125" font-size="14" font-weight="700" fill="#f1d272">5,366</text>
+    <text x="429" y="136" font-size="6" fill="#d8e0e9">DEAD</text>
+
+    <text x="596" y="110" font-size="6" font-weight="700" letter-spacing=".65" fill="#d8e0e9">US MILITARY BUDGET</text>
+    <text x="596" y="125" font-size="14" font-weight="700" fill="#f1d272">$1.5T</text>
+    <text x="596" y="136" font-size="6" fill="#d8e0e9">BUDGET ASK</text>
+
+    <text x="763" y="110" font-size="6" font-weight="700" letter-spacing=".65" fill="#d8e0e9">KENYA OIL</text>
+    <text x="763" y="125" font-size="14" font-weight="700" fill="#f1d272">20,000</text>
+    <text x="763" y="136" font-size="6" fill="#d8e0e9">BARRELS PER DAY</text>
+
+    <text x="930" y="110" font-size="6" font-weight="700" letter-spacing=".65" fill="#d8e0e9">EL NIÑO</text>
+    <text x="930" y="125" font-size="14" font-weight="700" fill="#f1d272">49M</text>
+    <text x="930" y="136" font-size="6" fill="#d8e0e9">MORE AT RISK</text>
+  </g>
+
+  <!-- Card backgrounds -->
+  <g transform="translate(0 42) scale(1 .95)">
+    <rect x="10" y="111" width="330" height="238" class="paper-card"/>
+    <rect x="347" y="111" width="330" height="238" class="paper-card"/>
+    <rect x="684" y="111" width="330" height="238" class="paper-card"/>
+  </g>
+  <g transform="translate(0 54) scale(1 .92)">
+    <rect x="10" y="356" width="195" height="149" class="paper-card"/>
+    <rect x="212" y="356" width="195" height="149" class="paper-card"/>
+    <rect x="414" y="356" width="195" height="149" class="paper-card"/>
+    <rect x="616" y="356" width="195" height="149" class="paper-card"/>
+    <rect x="818" y="356" width="195" height="149" class="paper-card"/>
+  </g>
+  <g transform="translate(0 53) scale(1 .92)">
+    <rect x="10" y="513" width="195" height="149" class="paper-card"/>
+    <rect x="212" y="513" width="195" height="149" class="paper-card"/>
+    <rect x="414" y="513" width="195" height="149" class="paper-card"/>
+    <rect x="616" y="513" width="195" height="149" class="paper-card"/>
+    <rect x="818" y="513" width="195" height="149" class="paper-card"/>
+  </g>
+
+  <!-- AI-generated flat-vector illustrations -->
+  <g transform="translate(0 42) scale(1 .95)">
+    <image x="10" y="111" width="330" height="82" href="assets/illustrations/01-beijing-diplomacy.png" preserveAspectRatio="xMidYMid slice" clip-path="url(#hero-1)"/>
+    <image x="347" y="111" width="330" height="82" href="assets/illustrations/02-kyiv-conflict.png" preserveAspectRatio="xMidYMid slice" clip-path="url(#hero-2)"/>
+    <image x="684" y="111" width="330" height="82" href="assets/illustrations/03-world-climate.png" preserveAspectRatio="xMidYMid slice" clip-path="url(#hero-3)"/>
+  </g>
+  <g transform="translate(0 54) scale(1 .92)">
+    <image x="10" y="356" width="195" height="51" href="assets/illustrations/04-oslo-nobel.png" preserveAspectRatio="xMidYMid slice" clip-path="url(#small-4)"/>
+    <image x="212" y="356" width="195" height="51" href="assets/illustrations/05-new-delhi-politics.png" preserveAspectRatio="xMidYMid slice" clip-path="url(#small-5)"/>
+    <image x="414" y="356" width="195" height="51" href="assets/illustrations/06-papua-conflict.png" preserveAspectRatio="xMidYMid slice" clip-path="url(#small-6)"/>
+    <image x="616" y="356" width="195" height="51" href="assets/illustrations/07-kathmandu-flood.png" preserveAspectRatio="xMidYMid slice" clip-path="url(#small-7)"/>
+    <image x="818" y="356" width="195" height="51" href="assets/illustrations/08-washington-law.png" preserveAspectRatio="xMidYMid slice" clip-path="url(#small-8)"/>
+  </g>
+  <g transform="translate(0 53) scale(1 .92)">
+    <image x="10" y="513" width="195" height="51" href="assets/illustrations/09-california-storm.png" preserveAspectRatio="xMidYMid slice" clip-path="url(#small-9)"/>
+    <image x="212" y="513" width="195" height="51" href="assets/illustrations/10-washington-budget.png" preserveAspectRatio="xMidYMid slice" clip-path="url(#small-10)"/>
+    <image x="414" y="513" width="195" height="51" href="assets/illustrations/11-riyadh-gulf-pact.png" preserveAspectRatio="xMidYMid slice" clip-path="url(#small-11)"/>
+    <image x="616" y="513" width="195" height="51" href="assets/illustrations/12-turkana-oil.png" preserveAspectRatio="xMidYMid slice" clip-path="url(#small-12)"/>
+    <image x="818" y="513" width="195" height="51" href="assets/illustrations/13-geneva-climate.png" preserveAspectRatio="xMidYMid slice" clip-path="url(#small-13)"/>
+  </g>
+
+  <!-- Card borders -->
+  <g fill="none" stroke="#cec9bf" stroke-width=".8" transform="translate(0 42) scale(1 .95)">
+    <rect x="10" y="111" width="330" height="238"/>
+    <rect x="347" y="111" width="330" height="238"/>
+    <rect x="684" y="111" width="330" height="238"/>
+  </g>
+  <g fill="none" stroke="#cec9bf" stroke-width=".8" transform="translate(0 54) scale(1 .92)">
+    <rect x="10" y="356" width="195" height="149"/>
+    <rect x="212" y="356" width="195" height="149"/>
+    <rect x="414" y="356" width="195" height="149"/>
+    <rect x="616" y="356" width="195" height="149"/>
+    <rect x="818" y="356" width="195" height="149"/>
+  </g>
+  <g fill="none" stroke="#cec9bf" stroke-width=".8" transform="translate(0 53) scale(1 .92)">
+    <rect x="10" y="513" width="195" height="149"/>
+    <rect x="212" y="513" width="195" height="149"/>
+    <rect x="414" y="513" width="195" height="149"/>
+    <rect x="616" y="513" width="195" height="149"/>
+    <rect x="818" y="513" width="195" height="149"/>
+  </g>
+
+  <!-- Three lead stories -->
+  <g transform="translate(0 42) scale(1 .95)">
+    <text x="17" y="204" class="hero-meta">1 · BEIJING · DIPLOMACY</text>
+    <text x="17" y="224" class="hero-title"><tspan x="17">Kim meets Xi in Beijing,</tspan><tspan x="17" dy="15">pledge closer ties</tspan></text>
+    <text x="17" y="260" class="hero-copy">
+      <tspan x="17">Kim Jong Un makes his first state visit to</tspan>
+      <tspan x="17" dy="11">China, meeting Xi in Beijing; leaders vow</tspan>
+      <tspan x="17" dy="11">deeper ties. UPDATE: visit 1–3 Dec, with</tspan>
+      <tspan x="17" dy="11">main talks on 1 Dec.</tspan>
+    </text>
+    <text x="17" y="337" class="source">Source: One Turn · IBC Global Times</text>
+    <rect x="279" y="326" width="53" height="13" rx="2" class="reported"/><text x="305.5" y="335" class="sans" font-size="5.7" font-weight="700" fill="#fff" text-anchor="middle">REPORTED</text>
+
+    <text x="354" y="204" class="hero-meta">2 · KYIV · CONFLICT</text>
+    <text x="354" y="224" class="hero-title"><tspan x="354">Russian strikes kill at least</tspan><tspan x="354" dy="15">25 across Ukraine</tspan></text>
+    <text x="354" y="260" class="hero-copy">
+      <tspan x="354">Drone and missile strikes kill at least 25</tspan>
+      <tspan x="354" dy="11">people nationwide; a drone damages the</tspan>
+      <tspan x="354" dy="11">German embassy in Kyiv.</tspan>
+    </text>
+    <text x="354" y="337" class="source">Source: One Turn (≥25 killed)</text>
+    <rect x="616" y="326" width="53" height="13" rx="2" class="reported"/><text x="642.5" y="335" class="sans" font-size="5.7" font-weight="700" fill="#fff" text-anchor="middle">REPORTED</text>
+
+    <text x="691" y="204" class="hero-meta">3 · WORLD · CLIMATE</text>
+    <text x="691" y="224" class="hero-title"><tspan x="691">November heat smashes record:</tspan><tspan x="691" dy="15">+2.05°C</tspan></text>
+    <text x="691" y="260" class="hero-copy">
+      <tspan x="691">Global November averaged 2.05°C above</tspan>
+      <tspan x="691" dy="11">pre-industrial, a level models did not expect</tspan>
+      <tspan x="691" dy="11">until the 2030s. Fifteen days passed 2.0°C.</tspan>
+      <tspan x="691" dy="11">UPDATE: Copernicus data released 2 Dec.</tspan>
+    </text>
+    <text x="691" y="337" class="source">Source: AP via WNCW · Copernicus</text>
+    <rect x="943" y="326" width="64" height="13" rx="2" class="confirmed"/><text x="975" y="335" class="sans" font-size="5.7" font-weight="700" fill="#fff" text-anchor="middle">CONFIRMED</text>
+  </g>
+
+  <!-- Secondary cards, row one -->
+  <g transform="translate(0 54) scale(1 .92)">
+    <text x="17" y="419" class="small-meta">4 · OSLO · POLITICS</text>
+    <text x="17" y="436" class="small-title"><tspan x="17">Norway ousts Nobel</tspan><tspan x="17" dy="11">Peace Prize chair</tspan></text>
+    <text x="17" y="462" class="small-copy"><tspan x="17">Labour drops Jørgen Watne Frydnes</tspan><tspan x="17" dy="8.5">in a first in the Nobel's 125-year history.</tspan><tspan x="17" dy="8.5">UPDATE: decision announced 2 Dec.</tspan></text>
+    <text x="17" y="497" class="source">Source: VidiaNews · MetroPunch</text>
+    <rect x="151" y="486" width="49" height="11" rx="2" class="reported"/><text x="175.5" y="494" class="sans" font-size="5.1" font-weight="700" fill="#fff" text-anchor="middle">REPORTED</text>
+
+    <text x="219" y="419" class="small-meta">5 · NEW DELHI · POLITICS</text>
+    <text x="219" y="436" class="small-title"><tspan x="219">India delimitation bills</tspan><tspan x="219" dy="11">reach upper house</tspan></text>
+    <text x="219" y="462" class="small-copy"><tspan x="219">Rajya Sabha takes up delimitation + 33%</tspan><tspan x="219" dy="8.5">women's quota; Lok Sabha passed 363–166.</tspan><tspan x="219" dy="8.5">UPDATE: vote was 1 Dec.</tspan></text>
+    <text x="219" y="497" class="source">Source: News Orbit Live · Jagranjosh</text>
+    <rect x="353" y="486" width="49" height="11" rx="2" class="reported"/><text x="377.5" y="494" class="sans" font-size="5.1" font-weight="700" fill="#fff" text-anchor="middle">REPORTED</text>
+
+    <text x="421" y="419" class="small-meta">6 · PAPUA · CONFLICT</text>
+    <text x="421" y="436" class="small-title"><tspan x="421">At least 17 killed</tspan><tspan x="421" dy="11">in Papua unrest</tspan></text>
+    <text x="421" y="462" class="small-copy"><tspan x="421">Unrest in Indonesia's Papua province</tspan><tspan x="421" dy="8.5">leaves at least 17 people dead, officials say.</tspan></text>
+    <text x="421" y="497" class="source">Source: One Turn</text>
+    <rect x="548" y="486" width="49" height="11" rx="2" class="reported"/><text x="572.5" y="494" class="sans" font-size="5.1" font-weight="700" fill="#fff" text-anchor="middle">REPORTED</text>
+
+    <text x="623" y="419" class="small-meta">7 · KATHMANDU · DISASTER</text>
+    <text x="623" y="436" class="small-title"><tspan x="623">Nepal flood toll jumps</tspan><tspan x="623" dy="11">to 5,366</tspan></text>
+    <text x="623" y="462" class="small-copy"><tspan x="623">August flood deaths rise to 5,366 after</tspan><tspan x="623" dy="8.5">glacier collapse released water, ice and</tspan><tspan x="623" dy="8.5">debris.</tspan></text>
+    <text x="623" y="497" class="source">Source: One Turn</text>
+    <rect x="750" y="486" width="49" height="11" rx="2" class="reported"/><text x="774.5" y="494" class="sans" font-size="5.1" font-weight="700" fill="#fff" text-anchor="middle">REPORTED</text>
+
+    <text x="825" y="419" class="small-meta">8 · WASHINGTON · LAW</text>
+    <text x="825" y="436" class="small-title"><tspan x="825">Senate passes Epstein</tspan><tspan x="825" dy="11">files bill unanimously</tspan></text>
+    <text x="825" y="462" class="small-copy"><tspan x="825">Transparency Act II clears Senate and</tspan><tspan x="825" dy="8.5">heads to President Trump. UPDATE: vote</tspan><tspan x="825" dy="8.5">was 2 Dec.</tspan></text>
+    <text x="825" y="497" class="source">Source: One Turn · News Orbit Live</text>
+    <rect x="952" y="486" width="49" height="11" rx="2" class="reported"/><text x="976.5" y="494" class="sans" font-size="5.1" font-weight="700" fill="#fff" text-anchor="middle">REPORTED</text>
+  </g>
+
+  <!-- Secondary cards, row two -->
+  <g transform="translate(0 53) scale(1 .92)">
+    <text x="17" y="576" class="small-meta">9 · CALIFORNIA · DISASTER</text>
+    <text x="17" y="593" class="small-title"><tspan x="17">Record storm floods</tspan><tspan x="17" dy="11">Southern California</tspan></text>
+    <text x="17" y="619" class="small-copy"><tspan x="17">At least 2 dead and 100+ rescues as</tspan><tspan x="17" dy="8.5">record rain floods LA and Ventura counties.</tspan><tspan x="17" dy="8.5">UPDATE: storm hit 1 Dec.</tspan></text>
+    <text x="17" y="654" class="source">Source: One Turn · WSNext</text>
+    <rect x="151" y="643" width="49" height="11" rx="2" class="reported"/><text x="175.5" y="651" class="sans" font-size="5.1" font-weight="700" fill="#fff" text-anchor="middle">REPORTED</text>
+
+    <text x="219" y="576" class="small-meta">10 · WASHINGTON · POLITICS</text>
+    <text x="219" y="593" class="small-title"><tspan x="219">Trump seeks $1.5 trillion</tspan><tspan x="219" dy="11">military budget</tspan></text>
+    <text x="219" y="619" class="small-copy"><tspan x="219">Trump urges Congress to approve a</tspan><tspan x="219" dy="8.5">$1.5 trillion defence budget to keep</tspan><tspan x="219" dy="8.5">pace with China.</tspan></text>
+    <text x="219" y="654" class="source">Source: News Orbit Live</text>
+    <rect x="353" y="643" width="49" height="11" rx="2" class="reported"/><text x="377.5" y="651" class="sans" font-size="5.1" font-weight="700" fill="#fff" text-anchor="middle">REPORTED</text>
+
+    <text x="421" y="576" class="small-meta">11 · RIYADH · POLITICS</text>
+    <text x="421" y="593" class="small-title"><tspan x="421">Trump rules out new Iran</tspan><tspan x="421" dy="11">deal; Gulf pact signed</tspan></text>
+    <text x="421" y="619" class="small-copy"><tspan x="421">Trump says the US is 'not seeking' a</tspan><tspan x="421" dy="8.5">new Iran deal as Saudi Arabia and Qatar</tspan><tspan x="421" dy="8.5">sign a defence pact.</tspan></text>
+    <text x="421" y="654" class="source">Source: News Orbit Live</text>
+    <rect x="548" y="643" width="49" height="11" rx="2" class="reported"/><text x="572.5" y="651" class="sans" font-size="5.1" font-weight="700" fill="#fff" text-anchor="middle">REPORTED</text>
+
+    <text x="623" y="576" class="small-meta">12 · TURKANA · ENERGY</text>
+    <text x="623" y="593" class="small-title"><tspan x="623">Kenya starts commercial</tspan><tspan x="623" dy="11">oil at 20,000 bpd</tspan></text>
+    <text x="623" y="619" class="small-copy"><tspan x="623">Kenya begins commercial crude output,</tspan><tspan x="623" dy="8.5">targeting 50,000 bpd by 2032.</tspan><tspan x="623" dy="8.5">UPDATE: launch was 2 Dec.</tspan></text>
+    <text x="623" y="654" class="source">Source: Daily Nation · 3 Dec</text>
+    <rect x="750" y="643" width="49" height="11" rx="2" class="reported"/><text x="774.5" y="651" class="sans" font-size="5.1" font-weight="700" fill="#fff" text-anchor="middle">REPORTED</text>
+
+    <text x="825" y="576" class="small-meta">13 · GENEVA · CLIMATE</text>
+    <text x="825" y="593" class="small-title"><tspan x="825">Supersized El Niño</tspan><tspan x="825" dy="11">to persist into 2027</tspan></text>
+    <text x="825" y="619" class="small-copy"><tspan x="825">WMO: strongest El Niño since 1950</tspan><tspan x="825" dy="8.5">will last into 2027, putting 49 million</tspan><tspan x="825" dy="8.5">more at risk of acute food insecurity.</tspan></text>
+    <text x="825" y="654" class="source">Source: Reuters via WNCW · WMO</text>
+    <rect x="952" y="643" width="49" height="11" rx="2" class="confirmed"/><text x="976.5" y="651" class="sans" font-size="5.1" font-weight="700" fill="#fff" text-anchor="middle">CONFIRMED</text>
+  </g>
+
+  <!-- Map and 22 brief headlines -->
+  <rect x="10" y="671" width="229" height="134" class="paper-card"/>
+  <text x="18" y="684" class="panel-head">THE DAY ON THE MAP</text>
+  <text x="231" y="684" class="sans" font-size="6.2" font-weight="700" fill="#667386" text-anchor="end">PINS 1–13</text>
+  <rect x="17" y="691" width="215" height="106" fill="#edf2f1"/>
+  <g fill="#cad8d6" stroke="#b6c8c6" stroke-width=".5">
+    <path d="M27 707 L41 699 L57 702 L66 697 L81 702 L88 711 L82 718 L86 727 L76 731 L72 743 L63 744 L59 754 L51 751 L48 740 L39 735 L33 725 L26 721Z"/>
+    <path d="M74 741 L84 745 L88 754 L84 764 L88 773 L82 786 L76 780 L73 768 L68 761 L70 752Z"/>
+    <path d="M103 709 L112 704 L124 705 L130 700 L143 703 L149 699 L165 703 L176 700 L188 704 L203 701 L220 708 L219 716 L210 719 L204 726 L193 724 L184 730 L176 728 L169 735 L160 732 L154 739 L145 736 L139 729 L127 729 L123 720 L114 719 L109 714Z"/>
+    <path d="M126 730 L139 730 L147 739 L145 751 L139 762 L135 777 L129 782 L124 771 L121 761 L118 751 L121 741Z"/>
+    <path d="M180 744 L190 745 L198 751 L197 758 L188 759 L182 754Z"/>
+    <path d="M198 769 L207 767 L215 772 L212 779 L204 780 L199 776Z"/>
+    <path d="M96 727 L100 723 L104 726 L102 731Z"/>
+  </g>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="4.3" font-weight="700" text-anchor="middle">
+    <g><circle cx="209" cy="721" r="4.5" fill="#b42f30"/><text x="209" y="722.6" fill="#fff">1</text></g>
+    <g><circle cx="131" cy="712" r="4.5" fill="#b42f30"/><text x="131" y="713.6" fill="#fff">2</text></g>
+    <g><circle cx="119" cy="745" r="4.5" fill="#b42f30"/><text x="119" y="746.6" fill="#fff">3</text></g>
+    <g><circle cx="132" cy="706" r="4.5" fill="#b42f30"/><text x="132" y="707.6" fill="#fff">4</text></g>
+    <g><circle cx="170" cy="735" r="4.5" fill="#b42f30"/><text x="170" y="736.6" fill="#fff">5</text></g>
+    <g><circle cx="211" cy="754" r="4.5" fill="#b42f30"/><text x="211" y="755.6" fill="#fff">6</text></g>
+    <g><circle cx="177" cy="730" r="4.5" fill="#b42f30"/><text x="177" y="731.6" fill="#fff">7</text></g>
+    <g><circle cx="62" cy="731" r="4.5" fill="#b42f30"/><text x="62" y="732.6" fill="#fff">8</text></g>
+    <g><circle cx="55" cy="738" r="4.5" fill="#b42f30"/><text x="55" y="739.6" fill="#fff">9</text></g>
+    <g><circle cx="67" cy="735" r="4.5" fill="#b42f30"/><text x="67" y="736.6" fill="#fff">10</text></g>
+    <g><circle cx="153" cy="745" r="4.5" fill="#b42f30"/><text x="153" y="746.6" fill="#fff">11</text></g>
+    <g><circle cx="139" cy="757" r="4.5" fill="#b42f30"/><text x="139" y="758.6" fill="#fff">12</text></g>
+    <g><circle cx="129" cy="716" r="4.5" fill="#b42f30"/><text x="129" y="717.6" fill="#fff">13</text></g>
+  </g>
+
+  <rect x="246" y="671" width="768" height="134" class="paper-card"/>
+  <text x="254" y="684" class="panel-head">ALSO ON THURSDAY 3 DECEMBER</text>
+  <text x="1006" y="684" class="sans" font-size="6.2" font-weight="700" fill="#667386" text-anchor="end">22 BRIEFS</text>
+  <line x1="254" y1="691" x2="1006" y2="691" class="rule"/>
+  <line x1="500" y1="696" x2="500" y2="797" class="rule"/>
+  <line x1="752" y1="696" x2="752" y2="797" class="rule"/>
+
+  <g class="brief">
+    <text x="254" y="704"><tspan class="brief-num">14</tspan><tspan class="brief-tag"> R </tspan><tspan>Rubio warns Ukraine war could spread; Poland urges missile strikes</tspan></text>
+    <text x="254" y="716"><tspan class="brief-num">15</tspan><tspan class="brief-tag"> R </tspan><tspan>Spain's Feijóo opens coalition talks with Vox after right-wing win</tspan></text>
+    <text x="254" y="728"><tspan class="brief-num">16</tspan><tspan class="brief-tag"> R </tspan><tspan>Siberian cold sweeps Balkans; temperatures plunge to −20°C</tspan></text>
+    <text x="254" y="740"><tspan class="brief-num">17</tspan><tspan class="brief-tag"> R </tspan><tspan>Newcastle 2–1 Man Utd; Arsenal draw 1–1 at Brentford</tspan></text>
+    <text x="254" y="752"><tspan class="brief-num">18</tspan><tspan class="brief-tag"> R </tspan><tspan>US Supreme Court divided over bans on AR-15-style rifles</tspan></text>
+    <text x="254" y="764"><tspan class="brief-num">19</tspan><tspan class="brief-tag"> R </tspan><tspan>MP Rashid vote row: correction slip turns 'No' into 'Aye'</tspan></text>
+    <text x="254" y="776"><tspan class="brief-num">20</tspan><tspan class="brief-tag"> R </tspan><tspan>Sensex and Nifty dip ahead of the RBI decision</tspan></text>
+    <text x="254" y="788"><tspan class="brief-num">21</tspan><tspan class="brief-tag"> R </tspan><tspan>Yen breaks ¥160 to dollar; China tests new space weapon</tspan></text>
+
+    <text x="506" y="704"><tspan class="brief-num">22</tspan><tspan class="brief-tag"> R </tspan><tspan>Harappan child burial reveals clues to early childhood life</tspan></text>
+    <text x="506" y="716"><tspan class="brief-num">23</tspan><tspan class="brief-tag"> R </tspan><tspan>India's 700 MW reactor reaches first criticality</tspan></text>
+    <text x="506" y="728"><tspan class="brief-num">24</tspan><tspan class="brief-tag"> R </tspan><tspan>Sony builds tech to trace original music inside AI songs</tspan></text>
+    <text x="506" y="740"><tspan class="brief-num">25</tspan><tspan class="brief-tag"> R </tspan><tspan>Dollar and yields climb; US 10-year 5.076%, S&amp;P at 7,401</tspan></text>
+    <text x="506" y="752"><tspan class="brief-num">26</tspan><tspan class="brief-tag"> R </tspan><tspan>Nvidia chief Huang faces lawmakers over chips reaching China</tspan></text>
+    <text x="506" y="764"><tspan class="brief-num">27</tspan><tspan class="brief-tag"> R </tspan><tspan>UAE quits Sudan Quad; Rubio urges truce</tspan></text>
+    <text x="506" y="776"><tspan class="brief-num">28</tspan><tspan class="brief-tag"> R </tspan><tspan>Houthi missile debris injures four in Riyadh</tspan></text>
+
+    <text x="758" y="704"><tspan class="brief-num">29</tspan><tspan class="brief-tag"> R </tspan><tspan>LNG carrier hit in Hormuz; IRGC claims three tankers hit mines</tspan></text>
+    <text x="758" y="716"><tspan class="brief-num">30</tspan><tspan class="brief-tag"> R </tspan><tspan>Israel dismantles six settler outposts after church arson</tspan></text>
+    <text x="758" y="728"><tspan class="brief-num">31</tspan><tspan class="brief-tag"> R </tspan><tspan>UN warns of famine in Somalia and Sudan</tspan></text>
+    <text x="758" y="740"><tspan class="brief-num">32</tspan><tspan class="brief-tag"> R </tspan><tspan>S. Africa probes funeral fraud after 122 bodies found in Cape Town</tspan></text>
+    <text x="758" y="752"><tspan class="brief-num">33</tspan><tspan class="brief-tag"> R </tspan><tspan>W. Sahara risks escalation as UN observers leave after 35 years</tspan></text>
+    <text x="758" y="764"><tspan class="brief-num">34</tspan><tspan class="brief-tag"> R </tspan><tspan>Oxford names 'slopaganda' Word of the Year 2026</tspan></text>
+    <text x="758" y="776"><tspan class="brief-num">35</tspan><tspan class="brief-tag"> R </tspan><tspan>Gold, palladium and silver rise; Nvidia falls 3.2%</tspan></text>
+  </g>
+
+  <rect x="10" y="812" width="1004" height="49" rx="2" fill="#f5e9e5" stroke="#e2c8bf" stroke-width=".6"/>
+  <rect x="10" y="812" width="4" height="49" fill="#b32d2b"/>
+  <text x="20" y="825" class="footer" font-size="6.5"><tspan fill="#b32d2b" font-weight="700">DATE CHECK.</tspan><tspan> Left out on purpose: Warren Buffett died Tue 1 Dec, not 3 Dec · Michael Caine died 1 Dec · MLB lockout began 2 Dec · Estonia closed Russia border crossings 2 Dec · Gaza storm flooded tents 2 Dec ·</tspan></text>
+  <text x="20" y="838" class="footer" font-size="6.5">CAF Awards (Hakimi) 2 Dec · Ebola vaccine first dose 1 Dec · Gukesh chess score disputed, not used · China humanoid-robot export limits unverified, not used · Mauritania boat toll (224) from weak social sources, not used.</text>
+  <text x="20" y="851" class="footer" font-size="6.5">Not yet happened: RBI rate decision Fri 4 Dec · Gambia election Sat 5 Dec · Nobel Peace ceremony 10 Dec.</text>
+  <text x="10" y="876" class="footer"><tspan fill="#b32d2b" font-weight="700">PROOF TAGS:</tspan><tspan> O = OFFICIAL · C = CONFIRMED · R = REPORTED · L = CLAIM / UNVERIFIED. This page: 2 confirmed, 33 reported.</tspan></text>
+  <line x1="10" y1="886" x2="1014" y2="886" class="rule"/>
+  <text x="10" y="901" class="footer">All stories published or updated 3 December 2026; borderline items marked UPDATE. Sources per story; full list in SOURCES.md.</text>
+  <text x="10" y="914" class="footer">Regional coverage: Europe 6 · Asia-Pacific 10 · Americas 6 · Middle East 4 · Africa 5 · Global 4.</text>
+  <text x="512" y="940" class="sans" font-size="6.6" fill="#8b928f" text-anchor="middle" letter-spacing="1.1">THE WORLD IN ONE PAGE · DAILY BRIEFING · 03 DEC 2026</text>
+</svg>
